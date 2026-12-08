@@ -56,6 +56,7 @@ h1,h2,h3{margin:0;line-height:1.1}
 .ctl{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:8px 12px;background:#0D1E21;border-top:1px solid var(--line)}
 .ctl .talk,.ctl .stop{width:clamp(112px,24vw,200px);height:50px}
 .ctl .vol{flex:1;height:50px;gap:10px;padding:0 4px}.ctl .vol input{height:40px}
+.ctl .vol.ducked input{accent-color:#E8C26B}.ctl .vol.ducked output,.ctl .vol.ducked label{color:#F3DFA8}
 @media (max-width:560px){.talk small{display:none}.ctl{gap:8px;padding:8px}}
 @media (orientation:portrait){
  .ctl{order:3}
@@ -181,17 +182,18 @@ code{overflow-wrap:anywhere;font-size:13px;color:#F3DFA8}
 <p class="info ios">Sur iPhone, le talk over ne baisse que les sons locaux. Pour Spotify, baisse l'enceinte.</p>
 </section>
 <section class="blk"><h3>Niveaux</h3>
-<label class="fl" for="lvSp">Musique Spotify</label><div class="lev"><input id="lvSp" type="range" min="0" max="100"><output id="lvSpV"></output></div>
-<label class="fl" for="lvLoc">Sons locaux</label><div class="lev"><input id="lvLoc" type="range" min="0" max="100"><output id="lvLocV"></output></div>
-<p class="info">Spotify sort plus fort que les fichiers : baisse la musique ici plutôt que de monter les sons.</p>
-<p class="info ios">Sur iPhone, ce curseur Spotify est sans effet : le volume de Spotify se règle avec les boutons du téléphone.</p>
+<label class="fl" for="lvShow">Show</label><div class="lev"><input id="lvShow" type="range" min="0" max="100"><output id="lvShowV"></output></div>
+<label class="fl" for="lvAmb">Ambiances</label><div class="lev"><input id="lvAmb" type="range" min="0" max="100"><output id="lvAmbV"></output></div>
+<label class="fl" for="lvBru">Bruitages</label><div class="lev"><input id="lvBru" type="range" min="0" max="100"><output id="lvBruV"></output></div>
+<p class="info">Exemple : ambiance de chantier à 50 %, bruitages à 100 %, et la sonnette passe par-dessus.</p>
+<p class="info ios">Sur iPhone, le niveau Show ne règle pas les titres Spotify : leur volume se règle avec les boutons du téléphone.</p>
 </section>
 <section class="blk"><h3>Téléphone</h3>
 <span class="fl">Session audio (iPhone)</span><div class="seg" id="ses"></div>
 <span class="fl">Écran</span><div class="seg" id="wk"></div>
 <p class="info" id="diag"></p>
 </section>
-<p class="info">Version 2.3 du 8 décembre 2026.</p>
+<p class="info">Version 2.4 du 8 décembre 2026.</p>
 </div>
 </div>
 <div class="toast" id="toast" hidden></div>
@@ -211,7 +213,9 @@ const STOPI='<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true">
 const TABS=[{id:'show',name:'Show',c:'#5ED3C3',trk:'#306C69'},{id:'ambiances',name:'Ambiances',c:'#E8C26B',trk:'#61664A'},{id:'bruitages',name:'Bruitages',c:'#5B9BF0',trk:'#2F5979'}];
 const TAB=Object.fromEntries(TABS.map(t=>[t.id,t]));
 const RING={s:{d:44,r:19,w:4},m:{d:48,r:21,w:4},l:{d:64,r:28,w:5}};
-const SET=Object.assign({fadeIn:0,fadeOut:2,vol:80,lvSp:70,lvLoc:100,session:'auto',wake:'on',tab:'show',talk:40},(()=>{try{return JSON.parse(ls.get('sampler-v2')||'{}');}catch(e){return {};}})());
+const SAVED=(()=>{try{return JSON.parse(ls.get('sampler-v2')||'{}');}catch(e){return {};}})();
+const SET=Object.assign({fadeIn:0,fadeOut:2,vol:80,lvShow:70,lvAmb:60,lvBru:100,session:'auto',wake:'on',tab:'show',talk:40},SAVED);
+if(SAVED.lvShow==null&&SAVED.lvSp!=null)SET.lvShow=SAVED.lvSp;
 if(!TAB[SET.tab])SET.tab='show';
 const saveSet=()=>ls.set('sampler-v2',JSON.stringify(SET));
 const FADES=[0,2,4,8,16];
@@ -231,13 +235,15 @@ ITEMS.forEach(it=>{if(it.kind==='sp'&&!it.dur&&SPINFO[it.tid])it.dur=SPINFO[it.t
 
 /* ---------- moteur local ---------- */
 const AC=window.AudioContext||window.webkitAudioContext;
-const ctx=new AC(),master=ctx.createGain(),locBus=ctx.createGain();
-locBus.connect(master);master.connect(ctx.destination);
+const ctx=new AC(),master=ctx.createGain();master.connect(ctx.destination);
+const BUS={show:ctx.createGain(),ambiances:ctx.createGain(),bruitages:ctx.createGain()};Object.values(BUS).forEach(b=>b.connect(master));
+const LV={show:'lvShow',ambiances:'lvAmb',bruitages:'lvBru'};
 const BUF={},voices=new Map();
 let DUCK=1;
-function applyLevels(){const n=ctx.currentTime;master.gain.cancelScheduledValues(n);master.gain.setTargetAtTime((SET.vol/100)*DUCK,n,.04);locBus.gain.value=SET.lvLoc/100;if(SP.player&&SP.cur&&!SP.cur.stopping&&!SP.fading)SP.player.setVolume(spTarget()).catch(()=>{});}
-let ducking=false;
-function duck(on){ducking=on;const d=on?1-SET.talk/100:1;$('talk').classList.toggle('on',on);$('talk').setAttribute('aria-pressed',String(on));$('talkS').textContent=on?`−${SET.talk} %`:'maintenir';if(d===DUCK)return;DUCK=d;applyLevels();}
+function applyLevels(){const n=ctx.currentTime;master.gain.cancelScheduledValues(n);master.gain.setTargetAtTime((SET.vol/100)*DUCK,n,.04);Object.keys(BUS).forEach(k=>BUS[k].gain.setTargetAtTime(SET[LV[k]]/100,n,.03));if(SP.player&&SP.cur&&!SP.cur.stopping&&!SP.fading)SP.player.setVolume(spTarget()).catch(()=>{});}
+let ducking=false,volAnim=0;
+function showVol(){const el=$('vol'),to=Math.round(SET.vol*DUCK),from=+el.value,t0=performance.now();document.querySelector('.ctl .vol').classList.toggle('ducked',ducking);$('volV').textContent=to+' %';cancelAnimationFrame(volAnim);const step=()=>{const k=Math.min(1,(performance.now()-t0)/180);el.value=Math.round(from+(to-from)*k);if(k<1)volAnim=requestAnimationFrame(step);};step();}
+function duck(on){ducking=on;const d=on?1-SET.talk/100:1;$('talk').classList.toggle('on',on);$('talk').setAttribute('aria-pressed',String(on));$('talkS').textContent=on?`−${SET.talk} %`:'maintenir';if(d===DUCK)return;DUCK=d;applyLevels();showVol();}
 function b64buf(u){const s=atob(u.split(',')[1]);const a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a.buffer;}
 const decode=ab=>new Promise((res,rej)=>ctx.decodeAudioData(ab,res,rej));
 async function loadAll(){
@@ -254,7 +260,7 @@ function playLoc(it){
   const b=BUF[it.id];if(!b){toast(it.err?`${label(it)} : fichier introuvable.`:`${label(it)} : encore en chargement.`);return;}
   if(ctx.state!=='running')ctx.resume().catch(()=>{});
   const src=ctx.createBufferSource();src.buffer=b;src.loop=it.loop;
-  const g=ctx.createGain(),n=ctx.currentTime;src.connect(g);g.connect(locBus);
+  const g=ctx.createGain(),n=ctx.currentTime;src.connect(g);g.connect(BUS[it.tab]||BUS.bruitages);
   if(SET.fadeIn>0){g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(1,n+SET.fadeIn);}
   if(it.loop){src.loopStart=it.ls;src.loopEnd=it.le;}
   const off=Math.min(Math.max(it.ls,it.debut),Math.max(0,it.le-.05));src.start(0,off);
@@ -281,7 +287,7 @@ const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='M
 const spFade=()=>!IOS;
 const spBlocked=framed||!(location.protocol==='https:'||location.hostname==='127.0.0.1');
 const SP={tok:null,exp:0,ref:null,player:null,dev:null,cur:null,fading:false,fadeTok:0,pending:null,me:null};
-const spBase=()=>(SET.vol/100)*(SET.lvSp/100);
+const spBase=()=>(SET.vol/100)*(SET.lvShow/100);
 const spTarget=()=>Math.max(.001,spBase()*DUCK);
 function saveTok(j){SP.tok=j.access_token;SP.exp=Date.now()+((j.expires_in||3600)-60)*1000;if(j.refresh_token)SP.ref=j.refresh_token;ls.set('sp-tok',JSON.stringify({tok:SP.tok,exp:SP.exp,ref:SP.ref}));}
 (()=>{try{const o=JSON.parse(ls.get('sp-tok')||'null');if(o){SP.tok=o.tok;SP.exp=o.exp;SP.ref=o.ref;}}catch(e){}})();
@@ -446,7 +452,7 @@ $('view').addEventListener('click',e=>{
   else{const v=voices.get(it.id);if(v&&!v.stopping)stopLoc(it.id);else playLoc(it);}
 });
 document.querySelector('.live').addEventListener('click',e=>{const b=e.target.closest('[data-stop]');if(!b)return;const s=b.dataset.stop;if(s==='sp')stopSp();else stopLoc(s);});
-$('stopAll').addEventListener('click',()=>{[...voices.keys()].forEach(id=>stopLoc(id));stopSp();});
+$('stopAll').addEventListener('click',()=>{[...voices.keys()].forEach(id=>stopLoc(id,true));stopSp(true);});
 seg($('sfIn'),FADES.map(f=>[String(f),f?f+' s':'Sec']),()=>String(SET.fadeIn),v=>{SET.fadeIn=+v;saveSet();});
 seg($('sfOut'),FADES.map(f=>[String(f),f?f+' s':'Sec']),()=>String(SET.fadeOut),v=>{SET.fadeOut=+v;saveSet();});
 const talk=$('talk');
@@ -457,10 +463,10 @@ talk.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat
 talk.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')duck(false);});
 talk.addEventListener('blur',()=>duck(false));
 $('vol').value=SET.vol;$('volV').textContent=SET.vol+' %';
-$('vol').addEventListener('input',e=>{SET.vol=+e.target.value;$('volV').textContent=SET.vol+' %';applyLevels();saveSet();});
+$('vol').addEventListener('input',e=>{if(ducking){e.target.value=Math.round(SET.vol*DUCK);return;}SET.vol=+e.target.value;$('volV').textContent=SET.vol+' %';applyLevels();saveSet();});
 $('lvTalk').value=SET.talk;$('lvTalkV').textContent='−'+SET.talk+' %';
 $('lvTalk').addEventListener('input',e=>{SET.talk=+e.target.value;$('lvTalkV').textContent='−'+SET.talk+' %';saveSet();if(ducking)duck(true);});
-[['lvSp','lvSpV'],['lvLoc','lvLocV']].forEach(([i,o])=>{$(i).value=SET[i];$(o).textContent=SET[i]+' %';$(i).addEventListener('input',e=>{SET[i]=+e.target.value;$(o).textContent=SET[i]+' %';applyLevels();saveSet();});});
+[['lvShow','lvShowV'],['lvAmb','lvAmbV'],['lvBru','lvBruV']].forEach(([i,o])=>{$(i).value=SET[i];$(o).textContent=SET[i]+' %';$(i).addEventListener('input',e=>{SET[i]=+e.target.value;$(o).textContent=SET[i]+' %';applyLevels();saveSet();});});
 seg($('ses'),[['auto','auto'],['ambient','ambient'],['playback','playback']],()=>SET.session,v=>{SET.session=v;saveSet();applySession();});
 if(!('audioSession' in navigator))$('ses').querySelectorAll('button').forEach(b=>b.disabled=true);
 seg($('wk'),[['on','Garder allumé'],['off','Normal']],()=>SET.wake,v=>{SET.wake=v;saveSet();if(v==='on')wake();else if(wakeLock){wakeLock.release().catch(()=>{});wakeLock=null;}});
@@ -473,7 +479,7 @@ document.addEventListener('pointerdown',()=>{if(ctx.state!=='running')ctx.resume
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')duck(false);if(document.visibilityState==='visible'){wakeLock=null;wake();if(ctx.state!=='running')ctx.resume().catch(()=>{});}status();});
 window.addEventListener('online',status);window.addEventListener('offline',status);
 
-if(IOS){document.documentElement.classList.add('isios');$('lvSp').disabled=true;}
+if(IOS)document.documentElement.classList.add('isios');
 applySession();applyLevels();renderTabs();renderView();paintLive();status();diag();
 loadAll().then(diag);
 spReturn().then(()=>{status();spStart();});
