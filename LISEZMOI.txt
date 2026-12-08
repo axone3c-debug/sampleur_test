@@ -1,0 +1,22 @@
+﻿Sampler La Grappe : page de test avec Spotify
+
+Contenu du dossier
+- index.html : la page
+- sons.js : les sons fabriqués pour le test
+- sons : tes fichiers (metro.mp3, travaux.mp3)
+
+1. Héberger le dossier sur une adresse en https
+GitHub Pages par exemple : créer un dépôt, y déposer tout le contenu du dossier en gardant le sous-dossier sons, puis activer Pages dans les réglages du dépôt.
+L'adresse ressemble à https://ton-nom.github.io/nom-du-depot/
+
+2. Créer l'appli Spotify, avec un compte Premium complet
+Sur developer.spotify.com, ouvrir le tableau de bord et créer une appli. Cocher Web API et Web Playback SDK.
+Adresse de retour (Redirect URI) : ouvrir la page hébergée, déplier « Mettre Spotify en route », copier l'adresse affichée et la coller telle quelle.
+
+3. Sur le téléphone
+Ouvrir la page hébergée dans Safari ou Chrome, coller le Client ID, se connecter à Spotify, puis suivre le protocole de la page.
+
+4. Autres régisseurs
+Les ajouter dans la gestion des utilisateurs de l'appli Spotify (5 comptes au plus).
+
+Important : toujours ouvrir la page à la même adresse. Spotify refuse la connexion si l'adresse change, même d'un caractère.
