@@ -1,4 +1,4 @@
-﻿// Bibliothèque du sampler La Grappe, version 2
+﻿// Bibliothèque du sampler La Grappe, version 3
 // Une ligne par son. Les champs :
 //   nom     : texte de la tuile
 //   artiste : pour Spotify, affiché dans la colonne En cours
@@ -10,6 +10,7 @@
 //   duree   : durée en secondes (affichée avant connexion à Spotify)
 //   boucle  : true si le son tourne en boucle
 //   debut   : départ en secondes (facultatif)
+//   mots    : mots-clés pour la recherche (facultatif)
 
 window.SHOW_LIGNES = ["Ouverture", "Présentation", "Début d'impro", "Caucus", "Fin d'impro", "Fin"];
 
@@ -92,15 +93,15 @@ window.BIBLIO = [
   { nom: "Ça plane pour moi", artiste: "Guillaume Canet", onglet: "show", ligne: "Fin", spotify: "https://open.spotify.com/track/0loUWQgZNwsqvaK25twmzx", duree: 187 },
 
   // ---- Ambiances : sons en boucle ----
-  { nom: "Métro", onglet: "ambiances", groupe: "Tes ambiances", fichier: "sons/metro.mp3", boucle: true },
-  { nom: "Usine", onglet: "ambiances", groupe: "Tes ambiances", fichier: "sons/usine.mp3", boucle: true },
-  { nom: "Port de pêche", onglet: "ambiances", groupe: "Tes ambiances", fichier: "sons/port.mp3", boucle: true },
-  { nom: "Travaux", onglet: "ambiances", groupe: "Tes ambiances", fichier: "sons/travaux.mp3", boucle: true },
-  { nom: "Pluie", onglet: "ambiances", groupe: "Sons de test", test: "pluie", boucle: true },
+  { nom: "Métro", onglet: "ambiances", groupe: "Tes ambiances", fichier: "sons/metro.mp3", boucle: true, mots: "train rame souterrain quai ville" },
+  { nom: "Usine", onglet: "ambiances", groupe: "Tes ambiances", fichier: "sons/usine.mp3", boucle: true, mots: "machine industrie atelier travail" },
+  { nom: "Port de pêche", onglet: "ambiances", groupe: "Tes ambiances", fichier: "sons/port.mp3", boucle: true, mots: "mer bateau mouettes quai bord de mer" },
+  { nom: "Travaux", onglet: "ambiances", groupe: "Tes ambiances", fichier: "sons/travaux.mp3", boucle: true, mots: "chantier marteau perceuse BTP" },
+  { nom: "Pluie", onglet: "ambiances", groupe: "Sons de test", test: "pluie", boucle: true, mots: "orage averse météo" },
 
   // ---- Bruitages : sons courts (à venir : sonnerie de téléphone, annonce SNCF…) ----
-  { nom: "Clap", onglet: "bruitages", groupe: "Sons de test", test: "clap" },
-  { nom: "Sonnette", onglet: "bruitages", groupe: "Sons de test", test: "sonnette" },
-  { nom: "Gong", onglet: "bruitages", groupe: "Sons de test", test: "gong" },
-  { nom: "Bravos", onglet: "bruitages", groupe: "Sons de test", test: "bravos" }
+  { nom: "Clap", onglet: "bruitages", groupe: "Sons de test", test: "clap", mots: "claquement mains coup" },
+  { nom: "Sonnette", onglet: "bruitages", groupe: "Sons de test", test: "sonnette", mots: "porte entrée ding dong visiteur" },
+  { nom: "Gong", onglet: "bruitages", groupe: "Sons de test", test: "gong", mots: "cloche fin signal" },
+  { nom: "Bravos", onglet: "bruitages", groupe: "Sons de test", test: "bravos", mots: "applaudissements public foule" }
 ];
