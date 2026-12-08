@@ -150,6 +150,14 @@ h1,h2,h3{margin:0;line-height:1.1}
 .seg button[aria-pressed=true]{background:#5ED3C3;color:#062320;font-weight:700}.seg button:disabled{opacity:.4}
 .lev{display:flex;align-items:center;gap:10px}.lev input{flex:1;accent-color:#5ED3C3;height:32px}.lev output{width:56px;text-align:right;white-space:nowrap}
 .info{font-size:13px;color:var(--mut);margin:6px 0 0}
+.spcard{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--deep)}
+.spcard i{width:18px;height:18px;border-radius:50%;flex:none;background:#6E8285}
+.spcard b{display:block;font-size:17px}.spcard span{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.spcard[data-k=ready]{border-color:#5ED3C3;background:#0F2E2B}.spcard[data-k=ready] i{background:#5ED3C3;box-shadow:0 0 0 4px rgba(94,211,195,.25)}.spcard[data-k=ready] b{color:#5ED3C3}
+.spcard[data-k=starting]{border-color:#E8C26B}.spcard[data-k=starting] i{background:#E8C26B}.spcard[data-k=starting] b{color:#F3DFA8}
+.spcard[data-k=blocked] i{background:#E0794A}
+.empty.ok{color:#5ED3C3}.empty.warn{color:#F3DFA8}
+.ios{display:none}.isios .ios{display:block}
 code{overflow-wrap:anywhere;font-size:13px;color:#F3DFA8}
 .toast{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);max-width:min(560px,92vw);padding:10px 14px;border-radius:12px;background:#2A2414;color:#F3DFA8;font-size:14px;box-shadow:0 6px 24px rgba(0,0,0,.4);z-index:9}
 .toast[hidden]{display:none}
@@ -158,7 +166,7 @@ code{overflow-wrap:anywhere;font-size:13px;color:#F3DFA8}
 <div class="panel" role="dialog" aria-modal="true" aria-labelledby="hSet">
 <div class="phead"><h2 id="hSet">Réglages</h2><button class="btn" id="close">Fermer</button></div>
 <section class="blk"><h3>Spotify</h3>
-<p class="info" id="spWho">Non connecté.</p>
+<div class="spcard" id="spCard" data-k="off"><i></i><div><b id="spState">Non connecté</b><span id="spSub">Touche « Se connecter à Spotify ».</span></div></div>
 <div class="btns"><button class="go" id="spIn">Se connecter à Spotify</button><button class="btn" id="spOut">Se déconnecter</button></div>
 <label class="fl" for="cid">Client ID de l'appli Spotify</label><input class="inp" id="cid" autocomplete="off">
 <p class="info">Adresse de retour à déclarer dans l'appli Spotify : <code id="redir"></code></p>
@@ -166,21 +174,24 @@ code{overflow-wrap:anywhere;font-size:13px;color:#F3DFA8}
 <section class="blk"><h3>Fondus</h3>
 <span class="fl">Fondu d'entrée</span><div class="seg" id="sfIn"></div>
 <span class="fl">Fondu de sortie</span><div class="seg" id="sfOut"></div>
+<p class="info ios">Sur iPhone, les fondus ne s'appliquent qu'aux sons locaux : un titre Spotify démarre et s'arrête net.</p>
 </section>
 <section class="blk"><h3>Talk over</h3>
 <label class="fl" for="lvTalk">Baisse du son tant que le bouton est maintenu</label><div class="lev"><input id="lvTalk" type="range" min="10" max="80" step="5"><output id="lvTalkV"></output></div>
+<p class="info ios">Sur iPhone, le talk over ne baisse que les sons locaux. Pour Spotify, baisse l'enceinte.</p>
 </section>
 <section class="blk"><h3>Niveaux</h3>
 <label class="fl" for="lvSp">Musique Spotify</label><div class="lev"><input id="lvSp" type="range" min="0" max="100"><output id="lvSpV"></output></div>
 <label class="fl" for="lvLoc">Sons locaux</label><div class="lev"><input id="lvLoc" type="range" min="0" max="100"><output id="lvLocV"></output></div>
 <p class="info">Spotify sort plus fort que les fichiers : baisse la musique ici plutôt que de monter les sons.</p>
+<p class="info ios">Sur iPhone, ce curseur Spotify est sans effet : le volume de Spotify se règle avec les boutons du téléphone.</p>
 </section>
 <section class="blk"><h3>Téléphone</h3>
 <span class="fl">Session audio (iPhone)</span><div class="seg" id="ses"></div>
 <span class="fl">Écran</span><div class="seg" id="wk"></div>
 <p class="info" id="diag"></p>
 </section>
-<p class="info">Version 2.2 du 8 décembre 2026.</p>
+<p class="info">Version 2.3 du 8 décembre 2026.</p>
 </div>
 </div>
 <div class="toast" id="toast" hidden></div>
@@ -203,7 +214,8 @@ const RING={s:{d:44,r:19,w:4},m:{d:48,r:21,w:4},l:{d:64,r:28,w:5}};
 const SET=Object.assign({fadeIn:0,fadeOut:2,vol:80,lvSp:70,lvLoc:100,session:'auto',wake:'on',tab:'show',talk:40},(()=>{try{return JSON.parse(ls.get('sampler-v2')||'{}');}catch(e){return {};}})());
 if(!TAB[SET.tab])SET.tab='show';
 const saveSet=()=>ls.set('sampler-v2',JSON.stringify(SET));
-const FADES=[0,1,2,4];
+const FADES=[0,2,4,8,16];
+['fadeIn','fadeOut'].forEach(k=>{if(!FADES.includes(SET[k]))SET[k]=FADES.reduce((a,b)=>Math.abs(b-SET[k])<Math.abs(a-SET[k])?b:a);});
 let toastT=0;function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,4200);}
 
 /* ---------- bibliothèque ---------- */
@@ -265,6 +277,8 @@ const DEFAULT_CID='34aba0cf065445a09d62985fc1ab8487';
 const SCOPES='streaming user-read-email user-read-private user-modify-playback-state user-read-playback-state';
 const REDIR=location.origin+location.pathname;
 const framed=(()=>{try{return window.self!==window.top;}catch(e){return true;}})();
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const spFade=()=>!IOS;
 const spBlocked=framed||!(location.protocol==='https:'||location.hostname==='127.0.0.1');
 const SP={tok:null,exp:0,ref:null,player:null,dev:null,cur:null,fading:false,fadeTok:0,pending:null,me:null};
 const spBase=()=>(SET.vol/100)*(SET.lvSp/100);
@@ -314,7 +328,7 @@ async function spStart(){
   p.addListener('player_state_changed',st=>{
     if(!st||!SP.cur)return;
     if(st.paused&&!SP.pending&&!SP.cur.stopping&&st.position===0){SP.cur=null;refresh();return;}
-    if(SP.pending&&!st.paused){SP.pending=null;SP.cur.pos=st.position/1000;SP.cur.t=performance.now();SP.cur.dur=st.duration/1000;if(SET.fadeIn>0)spRamp(0,spBase(),SET.fadeIn);}
+    if(SP.pending&&!st.paused){SP.pending=null;SP.cur.pos=st.position/1000;SP.cur.t=performance.now();SP.cur.dur=st.duration/1000;if(SET.fadeIn>0&&spFade())spRamp(0,spBase(),SET.fadeIn);}
   });
   SP.player=p;p.connect();status();
 }
@@ -333,11 +347,11 @@ async function playSp(it){
   if(!it.uri){toast('Lien Spotify non reconnu pour cette tuile.');return;}
   const prev=SP.cur;
   if(prev&&!prev.stopping){
-    prev.stopping=true;$('spNote').hidden=false;$('spNote').textContent=`${label(BYID[prev.id])} sort en fondu (${SET.fadeOut} s)`;refresh();
-    if(SET.fadeOut>0)await spRamp(spBase(),0,SET.fadeOut);
+    prev.stopping=true;refresh();
+    if(SET.fadeOut>0&&spFade()){$('spNote').hidden=false;$('spNote').textContent=`${label(BYID[prev.id])} sort en fondu (${SET.fadeOut} s)`;await spRamp(spBase(),0,SET.fadeOut);}
     $('spNote').hidden=true;
   }
-  if(SET.fadeIn>0){SP.fadeTok++;try{await SP.player.setVolume(.001);}catch(e){}}else{SP.fadeTok++;SP.fading=false;try{await SP.player.setVolume(spTarget());}catch(e){}}
+  if(SET.fadeIn>0&&spFade()){SP.fadeTok++;try{await SP.player.setVolume(.001);}catch(e){}}else{SP.fadeTok++;SP.fading=false;try{await SP.player.setVolume(spTarget());}catch(e){}}
   SP.cur={id:it.id,pos:it.debut,t:performance.now(),dur:it.dur,stopping:false};SP.pending=performance.now();
   refresh();run();
   const r=await api('PUT','/me/player/play?device_id='+encodeURIComponent(SP.dev),{uris:[it.uri],position_ms:Math.round(it.debut*1000)});
@@ -345,7 +359,7 @@ async function playSp(it){
 }
 async function stopSp(instant){
   const c=SP.cur;if(!c||c.stopping)return;c.stopping=true;refresh();
-  if(!instant&&SET.fadeOut>0)await spRamp(spBase(),0,SET.fadeOut);
+  if(!instant&&SET.fadeOut>0&&spFade())await spRamp(spBase(),0,SET.fadeOut);
   try{await SP.player.pause();}catch(e){}
   SP.fadeTok++;SP.fading=false;try{await SP.player.setVolume(spTarget());}catch(e){}
   if(SP.cur===c)SP.cur=null;refresh();
@@ -394,8 +408,8 @@ function miniRow(it,key){
 function setRow(key,p,txt){const r=document.querySelector(`[data-row="${key}"]`);if(!r)return;r.querySelector('.ma').setAttribute('stroke-dasharray',`${(p*MC).toFixed(2)} ${MC.toFixed(2)}`);const s=r.querySelector('.mini>span');if(s.innerHTML!==txt)s.innerHTML=txt;}
 let spKey=null,locKey=null;
 function paintLive(){
-  const sk=SP.cur?SP.cur.id:'';
-  if(sk!==spKey){$('spRow').innerHTML=SP.cur?miniRow(BYID[SP.cur.id],'sp'):'<div class="empty">Libre</div>';spKey=sk;}
+  const st=spState(),sk=SP.cur?SP.cur.id:'vide-'+st.k;
+  if(sk!==spKey){$('spRow').innerHTML=SP.cur?miniRow(BYID[SP.cur.id],'sp'):(st.k==='ready'?'<div class="empty ok">Libre · lecteur prêt</div>':`<div class="empty warn">${esc(st.t)}</div>`);spKey=sk;}
   const lk=[...voices.keys()].join(',');
   if(lk!==locKey){$('locRows').innerHTML=lk?[...voices.keys()].map(id=>miniRow(BYID[id],id)).join(''):'<div class="empty">Rien en cours</div>';locKey=lk;}
   if(SP.cur){const g=spProg();setRow('sp',g.p,SP.cur.stopping||SP.pending?'…':g.r!=null?fmt(-g.r):fmt(g.e));}
@@ -404,10 +418,18 @@ function paintLive(){
 }
 function refresh(){if(SP.cur&&!SP.cur.stopping&&!SP.pending&&SP.cur.dur&&spProg().e>=SP.cur.dur+.5)SP.cur=null;ITEMS.forEach(paintTile);paintLive();}
 let raf=0;function run(){if(raf)return;const f=()=>{refresh();raf=(voices.size||SP.cur)?requestAnimationFrame(f):0;};raf=requestAnimationFrame(f);}
+function spState(){
+  if(spBlocked)return {k:'blocked',t:'Bloqué dans cet aperçu',s:'Ouvre la page hébergée sur GitHub.'};
+  if(!SP.tok)return {k:'off',t:'Non connecté',s:'Touche « Se connecter à Spotify ».'};
+  if(!navigator.onLine)return {k:'starting',t:'Hors ligne',s:'Spotify a besoin du réseau. Les sons locaux marchent.'};
+  if(!SP.dev)return {k:'starting',t:'Lecteur en démarrage…',s:'Quelques secondes. Si ça dure, recharge la page.'};
+  return {k:'ready',t:'Lecteur prêt',s:'Connecté'+(SP.me?' : '+(SP.me.display_name||SP.me.id):'')+'. Les tuiles Show sont actives.'};
+}
 function status(){
   $('dNet').className='dot '+(navigator.onLine?'ok':'ko');$('tNet').textContent=navigator.onLine?'En ligne':'Hors ligne';
   $('dSp').className='dot '+(spBlocked?'ko':SP.dev?'ok':'');
-  $('spWho').textContent=spBlocked?'Spotify ne marche pas dans cet aperçu Claude : ouvre la page hébergée.':SP.tok?`Connecté${SP.me?' : '+(SP.me.display_name||SP.me.id):''}. ${SP.dev?'Lecteur prêt.':'Lecteur en cours de démarrage…'}`:'Non connecté.';
+  const st=spState();$('spCard').dataset.k=st.k;$('spState').textContent=st.t;$('spSub').textContent=st.s;
+  if(typeof paintLive==='function')paintLive();
   $('spIn').disabled=spBlocked;$('spOut').disabled=!SP.tok;
 }
 function seg(el,opts,get,set){el.innerHTML=opts.map(o=>`<button type="button" data-v="${o[0]}">${o[1]}</button>`).join('');const sync=()=>el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===get())));el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;set(b.dataset.v);sync();});sync();return el;}
@@ -451,6 +473,7 @@ document.addEventListener('pointerdown',()=>{if(ctx.state!=='running')ctx.resume
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')duck(false);if(document.visibilityState==='visible'){wakeLock=null;wake();if(ctx.state!=='running')ctx.resume().catch(()=>{});}status();});
 window.addEventListener('online',status);window.addEventListener('offline',status);
 
+if(IOS){document.documentElement.classList.add('isios');$('lvSp').disabled=true;}
 applySession();applyLevels();renderTabs();renderView();paintLive();status();diag();
 loadAll().then(diag);
 spReturn().then(()=>{status();spStart();});
