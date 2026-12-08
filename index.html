@@ -514,7 +514,8 @@ $('devBtn').addEventListener('click',devices);
 $('trk').addEventListener('change',loadTrack);
 $('redir').textContent=REDIR;
 $('copyRedir').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(REDIR);$('copyRedir').textContent='Copié';}catch(e){}});
-$('cid').value=ls.get('sp-cid')||'';
+const DEFAULT_CID='34aba0cf065445a09d62985fc1ab8487';
+$('cid').value=ls.get('sp-cid')||DEFAULT_CID;
 if(ls.get('sp-trk'))$('trk').value=ls.get('sp-trk');
 $('saveBtn').addEventListener('click',()=>{
   const {dev,nav}=ua();
