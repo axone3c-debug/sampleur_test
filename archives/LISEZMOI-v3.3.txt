@@ -1,0 +1,29 @@
+﻿Sampler La Grappe : version 3.3 du 12 décembre 2026
+
+Adresse : https://axone3c-debug.github.io/sampleur_test/ (déjà déclarée dans l'appli Spotify)
+
+Version 3.3 : onglet Totem et chrono.
+- Totem : un onglet de musiques Spotify, comme le Show, rempli avec la playlist « Totem » d'Aurore. Au 12 décembre elle ne contient qu'un titre (Time To Dance). Spotify ne laisse pas le sampler relire une playlist qui n'est pas au compte connecté : quand Aurore ajoute des titres, demander à Claude de mettre bibliotheque.js à jour. Le niveau « Show et Totem » des réglages règle les deux.
+- Chrono : en haut de la colonne En cours, visible partout. Toucher les chiffres pour lancer ou mettre en pause, le bouton ↺ pour remettre à zéro (s'il tournait, il repart de 0:00). STOP TOUT ne l'arrête pas. Il compte sur l'horloge du téléphone : il reste juste si l'écran se met en veille ou si la page se recharge.
+Version 3.2 : le sampler passe aux couleurs de La Grappe (prune du logo, ambre, vert de pampre, polices Big Shoulders et Atkinson) et prend une nouvelle icône en grappe.
+Version 3.1 : le bouton « Au hasard » est retiré du Show.
+Sur l'iPhone, si l'ancienne icône reste sur l'écran d'accueil, supprime-la et ajoute-la de nouveau depuis Safari.
+
+Nouveautés de la version 3
+- Recherche : la loupe en haut. Quelques lettres suffisent : nom, artiste, moment, ambiance ou mot-clé (« chantier » trouve Travaux, « porte » trouve Sonnette). Entrée lance le premier résultat.
+- Sous la main : appui long sur une tuile pour l'épingler (8 sons au plus). La rangée reste visible sur tous les onglets. Nouvel appui long pour la retirer.
+- Titres joués : grisés et cochés dans le Show. Remise à zéro dans les réglages, partie « Avant le spectacle ».
+- Bruitages : retoucher un bruitage qui joue le relance depuis le début.
+- Avant le spectacle : en haut des réglages, une liste de contrôle (Spotify, réseau, sons, hors ligne, écran, session audio) et un bouton « Tester le son ». La pastille sur la roue crantée est verte quand tout est prêt, orange sinon.
+- Hors ligne : après une première ouverture avec réseau, la page et les sons restent dans le téléphone. Sans réseau, tout marche sauf Spotify.
+
+Mettre le sampler sur l'écran d'accueil (iPhone)
+Dans Safari, ouvrir l'adresse, bouton Partager, puis « Sur l'écran d'accueil ».
+À tester : depuis l'icône, il faut se reconnecter à Spotify, et la connexion peut ne pas aboutir sur iPhone. Dans ce cas, utiliser le sampler dans Safari : le mode hors ligne y marche aussi.
+
+Mettre à jour le dépôt
+« Ajouter un fichier », puis « Téléverser des fichiers ». Glisser le CONTENU du dossier décompressé, pas le dossier lui-même. Puis « Valider les modifications ».
+Pour une prochaine version, changer la ligne VERSION au début de sw.js, sinon les téléphones gardent l'ancienne.
+
+Changer un son de moment ou ajouter des mots-clés
+Ouvrir bibliotheque.js avec le Bloc-notes : « ligne » pour le moment, « mots » pour la recherche. Ou demander à Claude.
