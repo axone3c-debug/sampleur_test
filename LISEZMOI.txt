@@ -1,7 +1,16 @@
-﻿Sampler La Grappe : version 3.4 du 12 décembre 2026
+﻿Sampler La Grappe : version 3.5 du 12 décembre 2026
 
 Adresse : https://axone3c-debug.github.io/sampleur_test/ (déjà déclarée dans l'appli Spotify)
 
+Version 3.5 : onglet Pur, nouvelle playlist Totem, 220 sons.
+- Pur : 34 musiques sans paroles d'au moins 1 min 30 (coupées à 3 min 30 au plus, avec un fondu), de Kevin MacLeod (incompetech.com). Licence Creative Commons BY 4.0 : crédit obligatoire, à citer en fin de spectacle. La liste à lire est en bas des réglages et dans CREDITS.txt.
+- Totem : la playlist « totem 20112026 » (32 titres Spotify), rangée en Énergie, Émotion, Suspense et action, Rétro et jazz.
+- Ambiances : 58, rangées en Ville, Lieux, Campagne, Nature, Fêtes, Étrange, Météo.
+- Bruitages : 167, dont 19 de Freesound (sons en CC0, sans crédit) : rires et huées du public, trombone triste, tadaa, bonne et mauvaise réponse, loup, lion...
+- Rots est retiré.
+- Mémoire du téléphone : les sons courts sont prêts dès l'ouverture ; les ambiances et les musiques se chargent au premier appui (une fraction de seconde), et le téléphone n'en garde qu'une quinzaine de minutes à la fois.
+- Tous les sons sont en mono, comme l'enceinte de la troupe.
+- Hors ligne : les sons pèsent environ 150 Mo. Après la mise à jour, ouvrir le sampler en wifi et le laisser ouvert quelques minutes, puis vérifier « Hors ligne » dans « Avant le spectacle ».
 Version 3.4 : 62 sons de La Sonothèque (lasonotheque.org, sons gratuits et libres de droits).
 - Ambiances : 17 nouvelles, rangées en Ville, Lieux, Nature et Météo avec tes 4 sons (Métro, Usine, Port de pêche, Travaux). Chacune est coupée à 1 min 30 au plus et boucle sans à-coup.
 - Bruitages : 45, rangés par familles (téléphone et porte, cloches, public, alarmes et sirènes, animaux, comique, corps, divers). Les sonneries iPhone (Marimba, Ouverture) appartiennent à Apple et le jingle SNCF à la SNCF : ils sont là à ta demande.

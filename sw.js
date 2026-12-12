@@ -1,6 +1,6 @@
 // Sampler La Grappe : garde la page et les sons dans le téléphone pour jouer sans réseau.
 // Changer VERSION à chaque mise en ligne pour que les téléphones prennent la nouvelle version.
-const VERSION = 'sampler-3.4';
+const VERSION = 'sampler-3.5';
 const FONTS = 'sampler-polices';
 const CORE = ['./', 'index.html', 'bibliotheque.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
