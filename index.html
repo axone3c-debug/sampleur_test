@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sampler La Grappe</title>
-<meta name="claude:search" content="Sampler de sons pour un spectacle d'improvisation, à utiliser sur un téléphone couché. Quatre onglets, show, totem, ambiances et bruitages, un chrono, une recherche, une rangée de sons épinglés, un bouton talk over qui baisse le son quand on parle, avec des tuiles rondes qui se remplissent pendant la lecture, une colonne de ce qui joue, des fondus et un bouton pour tout couper. Les musiques viennent de Spotify, les bruitages de fichiers locaux. Interface sombre de régie, comme une pédale de boucle.">
+<meta name="claude:search" content="Sampler de sons pour un spectacle d'improvisation, à utiliser sur un téléphone couché. Quatre onglets, Spotify, Pur, ambiances et bruitages, rangés en familles et sous-familles avec une rangée de familles qui fait défiler, un chrono, une recherche, une rangée de sons épinglés, un bouton talk over qui baisse le son quand on parle, des tuiles rondes qui se remplissent pendant la lecture, une colonne de ce qui joue, des fondus et un bouton pour tout couper. Interface sombre de régie aux couleurs de La Grappe.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Big+Shoulders+Display:wght@700;800&family=Big+Shoulders+Text:wght@600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
@@ -98,8 +98,8 @@ h1,h2,h3{margin:0;line-height:1.1}
 <style>
 .lib{display:flex;flex-direction:column;padding:12px 14px;gap:10px;overflow:hidden}
 .topbar{flex:none;display:flex;gap:8px;align-items:center}
-.tabs{flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:3px;background:#1A1420;border-radius:11px}
-.tab{height:42px;border:0;border-radius:9px;background:transparent;color:var(--soft);font:700 17px var(--disp);text-transform:uppercase;letter-spacing:.01em;display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;overflow:hidden;padding:0 3px}
+.tabs{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:3px;background:#1A1420;border-radius:11px}
+.tab{height:42px;border:0;border-radius:9px;background:transparent;color:var(--soft);font:700 clamp(12px,1.95vw,17px) var(--disp);text-transform:uppercase;letter-spacing:.01em;display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;overflow:hidden;padding:0 3px}
 .tab i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
 .tab[aria-selected=true]{background:var(--c);color:#160A14;font-weight:800}.tab[aria-selected=true] i{display:none}
 .stat{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--mut)}
@@ -116,8 +116,13 @@ h1,h2,h3{margin:0;line-height:1.1}
 .pins[hidden]{display:none}
 .plab{width:98px;flex:none;font:700 13px/1.2 'Atkinson Hyperlegible',sans-serif;color:var(--soft)}
 .sres{font-size:13px;color:var(--mut);margin:2px 4px 6px}
-.view{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 2px 8px}
-@media (max-width:900px){.stat span{display:none}}@media (max-width:560px){.tab{font-size:12.5px;letter-spacing:0;padding:0 1px}.tab i{display:none}.tabs{gap:2px;padding:2px}.stat{display:none}}
+.view{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 2px 8px}
+.fams{flex:none;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 2px 2px;-webkit-overflow-scrolling:touch}
+.fams::-webkit-scrollbar{display:none}.fams[hidden],.searching .fams{display:none}
+.chip{flex:none;height:34px;padding:0 13px;border:1px solid var(--line);border-radius:17px;background:#1A1420;color:var(--soft);font:700 15px/1 'Big Shoulders Text',sans-serif;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
+.chip.on{background:var(--c);border-color:var(--c);color:#160A14}
+.csep{flex:none;width:1px;margin:6px 3px;background:var(--line)}
+@media (max-width:900px){.stat span{display:none}}@media (max-width:1100px){.tab i{display:none}}@media (max-width:560px){.tab{font-size:12.5px;letter-spacing:0;padding:0 1px}.tab i{display:none}.tabs{gap:2px;padding:2px}.stat{display:none}}
 </style>
 <main class="lib">
 <div class="topbar">
@@ -128,6 +133,7 @@ h1,h2,h3{margin:0;line-height:1.1}
 <button class="gear" id="gear" aria-label="Réglages et vérification"><span class="gbadge" id="gbadge"></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </div>
 <div class="pins" id="pins" hidden></div>
+<nav class="fams" id="fams" aria-label="Aller à une famille"></nav>
 <div class="view" id="view" role="tabpanel"></div>
 </main>
 <footer class="ctl" aria-label="Commandes">
@@ -147,9 +153,19 @@ h1,h2,h3{margin:0;line-height:1.1}
 .grid.m{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}
 .gtitle{font:600 12px 'Atkinson Hyperlegible',sans-serif;color:var(--mut);letter-spacing:.06em;text-transform:uppercase;margin:10px 4px 2px}
 .gtitle:first-child{margin-top:2px}
+.sect{display:flex;align-items:baseline;gap:10px;margin:18px 4px 2px;font:800 23px/1 var(--disp);text-transform:uppercase;letter-spacing:.03em;color:var(--ink)}
+.sect:first-child{margin-top:2px}
+.sect small{font:500 12px 'Atkinson Hyperlegible',sans-serif;text-transform:none;letter-spacing:0;color:var(--mut)}
+.fam{display:flex;align-items:baseline;gap:8px;margin:12px 4px 0;padding-top:8px;border-top:1px solid #2A2230}
+.fam span{font:800 20px/1 var(--disp);text-transform:uppercase;letter-spacing:.02em;color:var(--c)}
+.fam small{font-size:11px;color:var(--mut)}
+.view>.fam:first-child,.sect+.fam{border-top:0;margin-top:4px}
+.fam+.gtitle{margin-top:4px}
+.mus{position:absolute;left:7px;top:4px;font:700 12px/1 'Atkinson Hyperlegible',sans-serif;color:var(--mut)}.tile.on .mus{color:#160A14}
 .tile{position:relative;border:0;border-radius:12px;background:var(--surf);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Atkinson Hyperlegible',sans-serif;color:var(--ink);transition:background .12s}
 .tile.s{width:112px;height:72px;flex:none;gap:3px;padding:5px 6px 4px}
 .tile.m{height:96px;gap:6px;padding:8px 4px 6px}
+.tile.m.cx{height:110px;padding-top:20px;gap:4px}
 .tile.l{height:150px;gap:10px;padding:12px 8px 10px;border-radius:14px}
 .ring{position:relative;display:grid;place-items:center;flex:none}
 .ring svg{position:absolute;inset:0}
@@ -209,7 +225,8 @@ code{overflow-wrap:anywhere;font-size:13px;color:#F8DDB0}
 <div class="sheet" id="sheet" hidden>
 <div class="panel" role="dialog" aria-modal="true" aria-labelledby="hSet">
 <div class="phead"><h2 id="hSet">Réglages</h2><button class="btn" id="close">Fermer</button></div>
-<section class="blk"><h3>Avant le spectacle</h3><ul class="chk" id="chk"></ul><div class="btns"><button class="btn" id="testOut">Tester le son</button><button class="btn" id="resetPlayed">Remettre les titres joués à zéro</button></div></section>
+<section class="blk"><h3>Avant le spectacle</h3><ul class="chk" id="chk"></ul><div class="btns"><button class="btn" id="testOut">Tester le son</button><button class="btn" id="resetPlayed">Remettre les titres joués à zéro</button><button class="btn" id="dlAll">Tout télécharger</button></div>
+<p class="info" id="dlInfo">Bruitages et ambiances sont gardés dans le téléphone dès l'ouverture. Les musiques Pur se chargent au premier appui, puis restent. « Tout télécharger » les garde toutes d'avance, en wifi de préférence, pour une salle qui capte mal.</p></section>
 <section class="blk"><h3>Spotify</h3>
 <div class="spcard" id="spCard" data-k="off"><i></i><div><b id="spState">Non connecté</b><span id="spSub">Touche « Se connecter à Spotify ».</span></div></div>
 <div class="btns"><button class="go" id="spIn">Se connecter à Spotify</button><button class="btn" id="spOut">Se déconnecter</button></div>
@@ -226,11 +243,11 @@ code{overflow-wrap:anywhere;font-size:13px;color:#F8DDB0}
 <p class="info ios">Sur iPhone, le talk over ne baisse que les sons locaux. Pour Spotify, baisse l'enceinte.</p>
 </section>
 <section class="blk"><h3>Niveaux</h3>
-<label class="fl" for="lvShow">Musiques (Show, Totem, Pur)</label><div class="lev"><input id="lvShow" type="range" min="0" max="100"><output id="lvShowV"></output></div>
+<label class="fl" for="lvShow">Musiques (Spotify et Pur)</label><div class="lev"><input id="lvShow" type="range" min="0" max="100"><output id="lvShowV"></output></div>
 <label class="fl" for="lvAmb">Ambiances</label><div class="lev"><input id="lvAmb" type="range" min="0" max="100"><output id="lvAmbV"></output></div>
 <label class="fl" for="lvBru">Bruitages</label><div class="lev"><input id="lvBru" type="range" min="0" max="100"><output id="lvBruV"></output></div>
 <p class="info">Exemple : ambiance de chantier à 50 %, bruitages à 100 %, et la sonnette passe par-dessus.</p>
-<p class="info ios">Sur iPhone, le niveau Show ne règle pas les titres Spotify : leur volume se règle avec les boutons du téléphone.</p>
+<p class="info ios">Sur iPhone, le niveau Musiques ne règle pas les titres Spotify : leur volume se règle avec les boutons du téléphone.</p>
 </section>
 <section class="blk"><h3>Téléphone</h3>
 <span class="fl">Session audio (iPhone)</span><div class="seg" id="ses"></div>
@@ -238,7 +255,7 @@ code{overflow-wrap:anywhere;font-size:13px;color:#F8DDB0}
 <p class="info" id="diag"></p>
 </section>
 <div id="credits" class="credits"></div>
-<p class="info">Sampler La Grappe, version 3.5 du 12 décembre 2026 : onglet Pur, nouvelle playlist Totem, 220 sons. Appui long sur une tuile pour l'épingler dans « Sous la main ».</p>
+<p class="info" id="verTxt">Sampler La Grappe, version 4.0 du 12 décembre 2026 : onglet Spotify unique, familles et sous-familles, 213 musiques Pur, 362 ambiances et bruitages. Appui long sur une tuile pour l'épingler dans « Sous la main ».</p>
 </div>
 </div>
 <div class="toast" id="toast" hidden></div>
@@ -254,13 +271,15 @@ const fmt=s=>{if(s==null||!isFinite(s))return '…';const a=Math.abs(s),sg=s<0?'
 const LOOP='<svg width="SZ" height="SZ" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:relative"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>';
 const loopI=sz=>LOOP.replace(/SZ/g,sz);
 const STOPI='<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" fill="currentColor"/></svg>';
-const TABS=[{id:'show',name:'Show',c:'#D660BA',trk:'#5A2650'},{id:'totem',name:'Totem',c:'#B98AF0',trk:'#45345E'},{id:'pur',name:'Pur',c:'#6FC3DF',trk:'#244A5A'},{id:'ambiances',name:'Ambiances',c:'#F2B45A',trk:'#6A4E27'},{id:'bruitages',name:'Bruitages',c:'#8FD15C',trk:'#3E5A29'}];
+const TABS=[{id:'spotify',name:'Spotify',c:'#D660BA',trk:'#5A2650'},{id:'pur',name:'Pur',c:'#6FC3DF',trk:'#244A5A'},{id:'ambiances',name:'Ambiances',c:'#F2B45A',trk:'#6A4E27'},{id:'bruitages',name:'Bruitages',c:'#8FD15C',trk:'#3E5A29'}];
+const OLDTAB={show:'spotify',totem:'spotify'};
 const TAB=Object.fromEntries(TABS.map(t=>[t.id,t]));
 const RING={s:{d:44,r:19,w:4},m:{d:48,r:21,w:4},l:{d:64,r:28,w:5}};
 const SAVED=(()=>{try{return JSON.parse(ls.get('sampler-v2')||'{}');}catch(e){return {};}})();
-const SET=Object.assign({fadeIn:0,fadeOut:2,vol:80,lvShow:70,lvAmb:60,lvBru:100,session:'auto',wake:'on',tab:'show',talk:40},SAVED);
+const SET=Object.assign({fadeIn:0,fadeOut:2,vol:80,lvShow:70,lvAmb:60,lvBru:100,session:'auto',wake:'on',tab:'spotify',talk:40},SAVED);
 if(SAVED.lvShow==null&&SAVED.lvSp!=null)SET.lvShow=SAVED.lvSp;
-if(!TAB[SET.tab])SET.tab='show';
+if(OLDTAB[SET.tab])SET.tab=OLDTAB[SET.tab];
+if(!TAB[SET.tab])SET.tab='spotify';
 const saveSet=()=>ls.set('sampler-v2',JSON.stringify(SET));
 const FADES=[0,2,4,8,16];
 ['fadeIn','fadeOut'].forEach(k=>{if(!FADES.includes(SET[k]))SET[k]=FADES.reduce((a,b)=>Math.abs(b-SET[k])<Math.abs(a-SET[k])?b:a);});
@@ -268,8 +287,12 @@ let toastT=0;function toast(t){const e=$('toast');e.textContent=t;e.hidden=false
 
 /* ---------- bibliothèque ---------- */
 const trackId=s=>{const m=String(s||'').match(/track[/:]([A-Za-z0-9]{22})/);return m?m[1]:null;};
-const ITEMS=(window.BIBLIO||[]).map((b,i)=>{
-  const it={id:'s'+i,nom:b.nom||'',artiste:b.artiste||'',mots:b.mots||'',tab:TAB[b.onglet]?b.onglet:'bruitages',ligne:b.ligne||'',groupe:b.groupe||'',loop:!!b.boucle,debut:+b.debut||0,file:b.fichier||null,test:b.test||null,dur:+b.duree||null,credit:b.credit||''};
+/* identifiant stable (titre Spotify ou fichier) : « joués » et « Sous la main » survivent aux réorganisations */
+const IDS=new Set();
+function mkId(b){const t=trackId(b.spotify);let k=b.spotify?'sp:'+(t||b.nom):b.fichier?'f:'+b.fichier:'n:'+(b.nom||'son');let id=k,n=2;while(IDS.has(id))id=k+'~'+n++;IDS.add(id);return id;}
+const ITEMS=(window.BIBLIO||[]).map(b=>{
+  const tab=TAB[b.onglet]?b.onglet:OLDTAB[b.onglet]||'bruitages';
+  const it={id:mkId(b),nom:b.nom||'',artiste:b.artiste||'',mots:b.mots||'',tab,famille:b.famille||b.groupe||b.ligne||'',sous:b.sous||'',section:b.section||'',instru:!!b.instru,loop:!!b.boucle,debut:+b.debut||0,file:b.fichier||null,test:b.test||null,dur:+b.duree||null,credit:b.credit||''};
   if(b.spotify){it.kind='sp';it.tid=trackId(b.spotify);it.uri=it.tid?'spotify:track:'+it.tid:null;}else it.kind='loc';
   return it;});
 const BYID=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
@@ -280,8 +303,8 @@ ITEMS.forEach(it=>{if(it.kind==='sp'&&!it.dur&&SPINFO[it.tid])it.dur=SPINFO[it.t
 /* ---------- moteur local ---------- */
 const AC=window.AudioContext||window.webkitAudioContext;
 const ctx=new AC(),master=ctx.createGain();master.connect(ctx.destination);
-const BUS={show:ctx.createGain(),totem:ctx.createGain(),pur:ctx.createGain(),ambiances:ctx.createGain(),bruitages:ctx.createGain()};Object.values(BUS).forEach(b=>b.connect(master));
-const LV={show:'lvShow',totem:'lvShow',pur:'lvShow',ambiances:'lvAmb',bruitages:'lvBru'};
+const BUS={spotify:ctx.createGain(),pur:ctx.createGain(),ambiances:ctx.createGain(),bruitages:ctx.createGain()};Object.values(BUS).forEach(b=>b.connect(master));
+const LV={spotify:'lvShow',pur:'lvShow',ambiances:'lvAmb',bruitages:'lvBru'};
 const BUF={},voices=new Map();
 let DUCK=1;
 function applyLevels(){const n=ctx.currentTime;master.gain.cancelScheduledValues(n);master.gain.setTargetAtTime((SET.vol/100)*DUCK,n,.04);Object.keys(BUS).forEach(k=>BUS[k].gain.setTargetAtTime(SET[LV[k]]/100,n,.03));if(SP.player&&SP.cur&&!SP.cur.stopping&&!SP.fading)SP.player.setVolume(spTarget()).catch(()=>{});}
@@ -439,29 +462,44 @@ const CK='<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="cu
 const PINI='<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 3l5 5-3 1-4 4 1 5-2 2-4-4-5 5-1-1 5-5-4-4 2-2 5 1 4-4z"/></svg>';
 function tileHtml(it,sz,ctx){
   const t=TAB[it.tab];
-  return `<button class="tile ${sz}${(it.kind==='sp'||it.tab==='pur')&&PLAYED.has(it.id)?' joue':''}" data-id="${it.id}" data-sz="${sz}" style="--c:${t.c};--trk:${t.trk}" aria-pressed="false">${ctx?`<span class="badge">${esc(it.ligne||t.name)}</span>`:PINS.has(it.id)?`<span class="pinI">${PINI}</span>`:''}${it.loop?`<span class="lp">${loopI(11)}</span>`:(it.kind==='sp'||it.tab==='pur')?`<span class="ck" ${PLAYED.has(it.id)?'':'hidden'}>${CK}</span>`:''}<span class="ring">${ringSvg(sz)}<span class="ctr"></span></span><span class="nm">${esc(label(it))}</span></button>`;
+  return `<button class="tile ${sz}${ctx?' cx':''}${(it.kind==='sp'||it.tab==='pur')&&PLAYED.has(it.id)?' joue':''}" data-id="${it.id}" data-sz="${sz}" style="--c:${t.c};--trk:${t.trk}" aria-pressed="false"${it.instru?' aria-description="sans paroles"':''}>${ctx?`<span class="badge">${esc(it.famille||t.name)}${it.instru?' ♪':''}</span>`:PINS.has(it.id)?`<span class="pinI">${PINI}</span>`:it.instru?'<span class="mus" title="Sans paroles">♪</span>':''}${it.loop?`<span class="lp">${loopI(11)}</span>`:(it.kind==='sp'||it.tab==='pur')?`<span class="ck" ${PLAYED.has(it.id)?'':'hidden'}>${CK}</span>`:''}<span class="ring">${ringSvg(sz)}<span class="ctr"></span></span><span class="nm">${esc(label(it))}</span></button>`;
 }
 function renderTabs(){
   $('tabs').innerHTML=TABS.map(t=>`<button class="tab" role="tab" data-t="${t.id}" style="--c:${t.c}" aria-selected="${SET.tab===t.id}"><i></i>${t.name}</button>`).join('');
 }
+/* rangement : section (Spotify seulement) > famille > sous-famille, dans l'ordre de la bibliothèque */
+function tree(list){
+  const fams=[];
+  list.forEach(i=>{const f=i.famille||'Divers';let F=fams.find(x=>x.f===f);if(!F)fams.push(F={f,sec:i.section,subs:[]});const s=i.sous||'';let S=F.subs.find(x=>x.s===s);if(!S)F.subs.push(S={s,its:[]});S.its.push(i);});
+  return fams;
+}
+let FAMS=[];
 function renderView(){
   renderPins();
   if(SEARCH.on){renderSearch();return;}
-  const v=$('view'),list=ITEMS.filter(i=>i.tab===SET.tab);
-  if(SET.tab==='show'){
-    const moments=(window.SHOW_LIGNES||[]).slice();list.forEach(i=>{if(i.ligne&&!moments.includes(i.ligne))moments.push(i.ligne);});
-    const sans=list.filter(i=>!i.ligne);if(sans.length)moments.push('À classer');
-    v.innerHTML=moments.map(m=>{const its=m==='À classer'?sans:list.filter(i=>i.ligne===m);
-      const key=m==='À classer'?'__sans':m;
-      return `<div class="mrow"><div class="mlab"><h2>${esc(m)}</h2><span data-cnt="${esc(key)}">${cntTxt(key)}</span></div><div class="mtiles">${its.length?its.map(i=>tileHtml(i,'s')).join(''):'<div class="hole">Rien pour ce moment</div>'}</div></div>`;}).join('');
-  }else if(!list.length){
-    v.innerHTML=`<div class="blank">${SET.tab==='ambiances'?'Pas encore d\'ambiance.':SET.tab==='totem'?'Pas encore de titre Totem.':SET.tab==='pur'?'Pas encore de musique Pur.':'Pas encore de bruitage. Envoie-moi tes fichiers, je les range ici.'}</div>`;
-  }else{
-    const sz=SET.tab==='ambiances'?'l':'m',groups=[];list.forEach(i=>{const g=i.groupe||'';let G=groups.find(x=>x.g===g);if(!G)groups.push(G={g,its:[]});G.its.push(i);});
-    v.innerHTML=groups.map(G=>`${G.g?`<h3 class="gtitle">${esc(G.g)}</h3>`:''}<div class="grid ${sz}">${G.its.map(i=>tileHtml(i,sz)).join('')}</div>`).join('');
-  }
-  ITEMS.forEach(paintTile);
+  const v=$('view'),t=TAB[SET.tab],list=ITEMS.filter(i=>i.tab===SET.tab);
+  if(!list.length){v.innerHTML='<div class="blank">Rien dans cet onglet pour l\'instant.</div>';$('fams').innerHTML='';$('fams').hidden=true;return;}
+  const sz=SET.tab==='ambiances'?'l':'m';FAMS=tree(list);let sec=null,h='',c='';
+  FAMS.forEach((F,k)=>{
+    if(F.sec&&F.sec!==sec){sec=F.sec;h+=`<h2 class="sect">${esc(sec)}${/émotion/i.test(sec)?' <small>♪ = sans paroles</small>':''}</h2>`;if(c)c+='<span class="csep"></span>';}
+    const key=SET.tab+'|'+F.f;
+    h+=`<h3 class="fam" id="fam-${k}" style="--c:${t.c}"><span>${esc(F.f)}</span><small data-cnt="${esc(key)}">${cntTxt(key)}</small></h3>`;
+    F.subs.forEach(S=>{h+=`${S.s?`<h4 class="gtitle">${esc(S.s)}</h4>`:''}<div class="grid ${sz}">${S.its.map(i=>tileHtml(i,sz)).join('')}</div>`;});
+    c+=`<button class="chip" type="button" data-fam="${k}" style="--c:${t.c}">${esc(F.f)}</button>`;
+  });
+  v.innerHTML=h;$('fams').innerHTML=c;$('fams').hidden=FAMS.length<2;
+  ITEMS.forEach(paintTile);spyFam();
 }
+/* rangée de familles : un appui fait défiler jusqu'à la famille, la famille en vue est surlignée */
+function spyFam(){
+  const v=$('view'),hs=[...v.querySelectorAll('.fam')];if(!hs.length)return;
+  let k=0;hs.forEach((h,i)=>{if(h.offsetTop-8<=v.scrollTop)k=i;});
+  if(v.scrollTop+v.clientHeight>=v.scrollHeight-4)k=hs.length-1;
+  const chips=[...$('fams').querySelectorAll('.chip')];chips.forEach((c,i)=>c.classList.toggle('on',i===k));
+  const c=chips[k],bar=$('fams');if(c&&(c.offsetLeft<bar.scrollLeft||c.offsetLeft+c.offsetWidth>bar.scrollLeft+bar.clientWidth))bar.scrollLeft=c.offsetLeft-12;
+}
+let spyRaf=0;$('view').addEventListener('scroll',()=>{if(spyRaf||SEARCH.on)return;spyRaf=requestAnimationFrame(()=>{spyRaf=0;spyFam();});},{passive:true});
+$('fams').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const h=document.getElementById('fam-'+b.dataset.fam);if(h)$('view').scrollTo({top:Math.max(0,h.offsetTop-4),behavior:'smooth'});});
 function paintTile(it){document.querySelectorAll(`.tile[data-id="${it.id}"]`).forEach(t=>paintOne(it,t));}
 function paintOne(it,t){
   const R=RING[t.dataset.sz],C=2*Math.PI*R.r;
@@ -497,16 +535,18 @@ function spState(){
   if(!SP.tok)return {k:'off',t:'Non connecté',s:'Touche « Se connecter à Spotify ».'};
   if(!navigator.onLine)return {k:'starting',t:'Hors ligne',s:'Spotify a besoin du réseau. Les sons locaux marchent.'};
   if(!SP.dev)return {k:'starting',t:'Lecteur en démarrage…',s:'Quelques secondes. Si ça dure, recharge la page.'};
-  return {k:'ready',t:'Lecteur prêt',s:'Connecté'+(SP.me?' : '+(SP.me.display_name||SP.me.id):'')+'. Les tuiles Show sont actives.'};
+  return {k:'ready',t:'Lecteur prêt',s:'Connecté'+(SP.me?' : '+(SP.me.display_name||SP.me.id):'')+'. Les tuiles Spotify sont actives.'};
 }
 const loadKeys=k=>{try{return new Set(JSON.parse(ls.get(k)||'[]'));}catch(e){return new Set();}};
 const saveKeys=(k,set)=>ls.set(k,JSON.stringify([...set]));
 const PLAYED=loadKeys('sampler-joues'),PINS=loadKeys('sampler-epingles');
+/* anciens repères (avant la version 4.0) : on oublie ceux qui ne correspondent plus à aucun son */
+[[PLAYED,'sampler-joues'],[PINS,'sampler-epingles']].forEach(([s,k])=>{let ch=false;[...s].forEach(id=>{if(!BYID[id]){s.delete(id);ch=true;}});if(ch)saveKeys(k,s);});
 const SEARCH={on:false};
-const norm=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-ITEMS.forEach(it=>{it.idx=norm([label(it),it.artiste,it.groupe,it.ligne,TAB[it.tab].name,it.mots].join(' '));});
-function cntTxt(key){const its=ITEMS.filter(i=>i.tab==='show'&&(key==='__sans'?!i.ligne:i.ligne===key)),j=its.filter(i=>PLAYED.has(i.id)).length;return `${its.length} son${its.length>1?'s':''}${j?` · ${j} joué${j>1?'s':''}`:''}`;}
-function markPlayed(id){if(PLAYED.has(id))return;PLAYED.add(id);saveKeys('sampler-joues',PLAYED);const it=BYID[id];document.querySelectorAll('[data-cnt]').forEach(s=>s.textContent=cntTxt(s.dataset.cnt));paintTile(it);renderCheck();}
+const norm=x=>String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+ITEMS.forEach(it=>{it.idx=norm([label(it),it.artiste,it.famille,it.sous,it.section,TAB[it.tab].name,it.instru?'sans paroles instrumental':'',it.mots].join(' '));});
+function cntTxt(key){const [tab,f]=key.split('|'),its=ITEMS.filter(i=>i.tab===tab&&(i.famille||'Divers')===f),mus=tab==='spotify'||tab==='pur',j=mus?its.filter(i=>PLAYED.has(i.id)).length:0;return `${its.length} ${mus?'titre':'son'}${its.length>1?'s':''}${j?` · ${j} joué${j>1?'s':''}`:''}`;}
+function markPlayed(id){if(PLAYED.has(id))return;PLAYED.add(id);saveKeys('sampler-joues',PLAYED);if(BYID[id]&&BYID[id].credit&&typeof renderCredits==='function')renderCredits();const it=BYID[id];document.querySelectorAll('[data-cnt]').forEach(s=>s.textContent=cntTxt(s.dataset.cnt));paintTile(it);renderCheck();}
 function togglePin(id){
   const it=BYID[id];if(!it)return;
   if(PINS.has(id)){PINS.delete(id);toast(`Retiré de « Sous la main » : ${label(it)}`);}
@@ -528,7 +568,7 @@ function searchResults(){
 }
 function renderSearch(){
   const v=$('view'),q=$('q').value.trim();
-  if(!q){v.innerHTML='<p class="sres">Tape quelques lettres : nom, artiste, moment, ambiance, mot-clé…</p>';return;}
+  if(!q){v.innerHTML='<p class="sres">Tape quelques lettres : nom, artiste, moment, famille (amour, polar, pluie…), « sans paroles »…</p>';return;}
   const r=searchResults();
   v.innerHTML=r.length?`<p class="sres">${r.length} résultat${r.length>1?'s':''}</p><div class="grid m">${r.slice(0,60).map(i=>tileHtml(i,'m',true)).join('')}</div>`:'<p class="sres">Aucun son ne correspond.</p>';
   r.slice(0,60).forEach(paintTile);
@@ -536,11 +576,34 @@ function renderSearch(){
 function openSearch(){SEARCH.on=true;document.querySelector('.lib').classList.add('searching');$('sbox').hidden=false;$('q').value='';renderView();$('q').focus();}
 function closeSearch(){SEARCH.on=false;document.querySelector('.lib').classList.remove('searching');$('sbox').hidden=true;$('q').blur();renderView();}
 let cacheInfo=null;
+const SONS_CACHE='sampler-sons';
+const absPath=f=>new URL(f,location.href).pathname;
 async function cacheCheck(){
   if(framed||!('caches' in window)||!('serviceWorker' in navigator)){cacheInfo={na:true};return;}
-  const urls=['./','bibliotheque.js',...ITEMS.filter(i=>i.file).map(i=>i.file)];let n=0;
-  for(const u of urls){try{if(await caches.match(u,{ignoreSearch:true}))n++;}catch(e){}}
-  cacheInfo={n,total:urls.length,ctrl:!!navigator.serviceWorker.controller};
+  let have=new Set(),page=false;
+  try{const c=await caches.open(SONS_CACHE);have=new Set((await c.keys()).map(r=>new URL(r.url).pathname));page=!!(await caches.match('bibliotheque.js',{ignoreSearch:true}));}catch(e){}
+  const files=ITEMS.filter(i=>i.file),court=files.filter(i=>i.tab!=='pur'),mus=files.filter(i=>i.tab==='pur');
+  const n=court.filter(i=>have.has(absPath(i.file))).length,m=mus.filter(i=>have.has(absPath(i.file))).length;
+  let mo=null;try{if(navigator.storage&&navigator.storage.estimate){const e=await navigator.storage.estimate();mo=Math.round((e.usage||0)/1e6);}}catch(e){}
+  cacheInfo={page,n,total:court.length,m,mtotal:mus.length,mo,ctrl:!!navigator.serviceWorker.controller};
+}
+/* « Tout télécharger » : garde aussi les musiques Pur dans le téléphone */
+const DL={on:false};
+async function dlAll(){
+  if(DL.on){DL.on=false;return;}
+  if(framed||!('caches' in window)){toast('Le téléchargement marche sur la page hébergée, pas dans l\'aperçu.');return;}
+  if(!navigator.onLine){toast('Pas de réseau : branche le wifi puis recommence.');return;}
+  try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist();}catch(e){}
+  const c=await caches.open(SONS_CACHE),have=new Set((await c.keys()).map(r=>new URL(r.url).pathname));
+  const todo=[...new Set(ITEMS.filter(i=>i.file).map(i=>i.file))].filter(f=>!have.has(absPath(f)));
+  if(!todo.length){$('dlInfo').textContent='Tout est déjà dans le téléphone.';renderCheck();return;}
+  DL.on=true;$('dlAll').textContent='Arrêter le téléchargement';let k=0,ok=0,ko=0;
+  const show=()=>{$('dlInfo').textContent=`Téléchargement : ${ok} sur ${todo.length}${ko?` · ${ko} en échec`:''}. Garde l'écran allumé.`;};show();
+  let plein=false;
+  await Promise.all([0,1,2].map(async()=>{while(DL.on&&k<todo.length){const f=todo[k++];try{const r=await fetch(f);if(!r.ok)throw new Error(r.status);await c.put(f,r);ok++;}catch(e){ko++;if(e&&e.name==='QuotaExceededError'){plein=true;DL.on=false;}}show();}}));
+  const stop=!DL.on&&!plein;DL.on=false;$('dlAll').textContent='Tout télécharger';
+  $('dlInfo').textContent=plein?`Le téléphone n'accorde plus de place à ce site : ${ok} fichiers gardés en plus. Les autres musiques se chargeront au premier appui.`:stop?`Arrêté : ${ok} fichiers gardés. Relance pour finir.`:ko?`${ok} fichiers gardés, ${ko} en échec. Relance pour réessayer.`:`Terminé : ${ok} fichiers gardés dans le téléphone.`;
+  renderCheck();
 }
 let chkT=0;function renderCheck(){clearTimeout(chkT);chkT=setTimeout(async()=>{await cacheCheck();drawCheck();},150);}
 function drawCheck(){
@@ -550,7 +613,11 @@ function drawCheck(){
   L.push({k:navigator.onLine,t:'Réseau',d:navigator.onLine?'En ligne':'Hors ligne : les titres Spotify ne joueront pas'});
   L.push({k:ok.length===eag.length&&!bad.length,t:'Sons locaux',d:`${ok.length} sur ${eag.length} sons courts prêts, ${locs.length-eag.length} longs chargés au premier appui`+(bad.length?` · introuvables : ${bad.map(label).join(', ')}`:'')});
   if(cacheInfo&&cacheInfo.na)L.push({k:null,t:'Hors ligne',d:framed?'Indisponible dans l\'aperçu Claude':'Non géré par ce navigateur'});
-  else if(cacheInfo)L.push({k:cacheInfo.ctrl&&cacheInfo.n===cacheInfo.total,t:'Hors ligne',d:cacheInfo.n===cacheInfo.total?(cacheInfo.ctrl?'Page et sons gardés dans le téléphone':'Fichiers gardés, recharge la page une fois'):`Mise en mémoire : ${cacheInfo.n} sur ${cacheInfo.total}`});
+  else if(cacheInfo){
+    const okC=cacheInfo.ctrl&&cacheInfo.page&&cacheInfo.n===cacheInfo.total;
+    L.push({k:okC,t:'Hors ligne',d:cacheInfo.n===cacheInfo.total?(cacheInfo.ctrl?'Page, bruitages et ambiances gardés dans le téléphone':'Fichiers gardés, recharge la page une fois'):`Bruitages et ambiances : ${cacheInfo.n} sur ${cacheInfo.total} gardés`});
+    L.push({k:null,t:'Musiques Pur',d:`${cacheInfo.m} sur ${cacheInfo.mtotal} gardées dans le téléphone${cacheInfo.m<cacheInfo.mtotal?', les autres se chargent au premier appui':''}`+(cacheInfo.mo!=null?` · ${cacheInfo.mo} Mo utilisés`:'')});
+  }
   L.push({k:!!wakeLock,t:'Écran',d:wakeLock?'Reste allumé':(SET.wake==='on'?'Touche l\'écran une fois pour le garder allumé':'Peut se mettre en veille')});
   if(IOS)L.push({k:SET.session==='playback',t:'Session audio',d:SET.session==='playback'?'playback':'Conseillé : playback, pour jouer même en mode silencieux'});
   L.push({k:null,t:'Titres joués ce soir',d:String(PLAYED.size)});
@@ -590,7 +657,8 @@ $('qx').addEventListener('click',closeSearch);
 $('q').addEventListener('input',renderSearch);
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const f=searchResults()[0];if(f){$('q').blur();if(f.kind==='sp')playSp(f);else playLoc(f);}}else if(e.key==='Escape')closeSearch();});
 $('testOut').addEventListener('click',()=>{if(ctx.state!=='running')ctx.resume().catch(()=>{});const o=ctx.createOscillator(),g=ctx.createGain(),n=ctx.currentTime;o.frequency.value=880;g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(.4,n+.02);g.gain.exponentialRampToValueAtTime(.001,n+.45);o.connect(g);g.connect(BUS.bruitages);o.start(n);o.stop(n+.5);});
-$('resetPlayed').addEventListener('click',()=>{PLAYED.clear();saveKeys('sampler-joues',PLAYED);renderView();renderCheck();toast('Titres joués remis à zéro.');});
+$('dlAll').addEventListener('click',dlAll);
+$('resetPlayed').addEventListener('click',()=>{PLAYED.clear();saveKeys('sampler-joues',PLAYED);renderView();renderCheck();renderCredits();toast('Titres joués remis à zéro.');});
 document.querySelector('.live').addEventListener('click',e=>{const b=e.target.closest('[data-stop]');if(!b)return;const s=b.dataset.stop;if(s==='sp')stopSp();else stopLoc(s);});
 $('stopAll').addEventListener('click',()=>{[...voices.keys()].forEach(id=>stopLoc(id,true));stopSp(true);});
 seg($('sfIn'),FADES.map(f=>[String(f),f?f+' s':'Sec']),()=>String(SET.fadeIn),v=>{SET.fadeIn=+v;saveSet();});
@@ -635,10 +703,14 @@ $('chT').addEventListener('click',()=>{const n=Date.now();if(CHR.run){CHR.acc+=n
 $('chR').addEventListener('click',()=>{CHR.acc=0;CHR.start=Date.now();chSave();chLast='';chPaint();});
 setInterval(chPaint,250);document.addEventListener('visibilitychange',chPaint);chPaint();
 
-/* ---------- crédits à citer (musiques sous licence CC BY) ---------- */
-(()=>{const by={};ITEMS.filter(i=>i.credit).forEach(i=>{(by[i.credit]=by[i.credit]||[]).push(label(i));});
-  const k=Object.keys(by);if(!k.length)return;
-  $('credits').innerHTML='<b>Crédits à citer en fin de spectacle</b>'+k.map(c=>`<div>Musiques : ${esc(by[c].join(', '))}. ${esc(c)}.</div>`).join('');})();
+/* ---------- crédits à citer : les musiques sous licence CC BY jouées ce soir ---------- */
+function renderCredits(){
+  const all=ITEMS.filter(i=>i.credit);if(!all.length){$('credits').innerHTML='';return;}
+  const by={};all.filter(i=>PLAYED.has(i.id)).forEach(i=>{(by[i.credit]=by[i.credit]||[]).push(label(i));});
+  const k=Object.keys(by);
+  $('credits').innerHTML='<b>Crédits à citer en fin de spectacle</b>'+(k.length?k.map(c=>`<div>Musiques jouées ce soir : ${esc(by[c].join(', '))}. ${esc(c)}.</div>`).join(''):'<div>Aucune musique Pur jouée ce soir. La liste complète est dans CREDITS.txt.</div>');
+}
+renderCredits();
 
 }
 </script>
