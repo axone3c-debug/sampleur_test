@@ -1,8 +1,8 @@
-﻿// Bibliothèque du sampler La Grappe, version 3
+﻿// Bibliothèque du sampler La Grappe, version 3.4
 // Une ligne par son. Les champs :
 //   nom     : texte de la tuile
 //   artiste : pour Spotify, affiché dans la colonne En cours
-//   onglet  : "show", "ambiances" ou "bruitages"
+//   onglet  : "show", "totem", "ambiances" ou "bruitages"
 //   ligne   : onglet show seulement, le moment où ranger le son (voir SHOW_LIGNES)
 //   groupe  : ambiances et bruitages, petit titre de rangement (facultatif)
 //   fichier : son local, rangé dans le dossier sons
@@ -92,16 +92,76 @@ window.BIBLIO = [
   { nom: "Le téléfon", artiste: "Les Petites Canailles", onglet: "show", ligne: "Fin", spotify: "https://open.spotify.com/track/2MB4IRElInmXNJYV6qckGP", duree: 165 },
   { nom: "Ça plane pour moi", artiste: "Guillaume Canet", onglet: "show", ligne: "Fin", spotify: "https://open.spotify.com/track/0loUWQgZNwsqvaK25twmzx", duree: 187 },
 
-  // ---- Ambiances : sons en boucle ----
-  { nom: "Métro", onglet: "ambiances", groupe: "Tes ambiances", fichier: "sons/metro.mp3", boucle: true, mots: "train rame souterrain quai ville" },
-  { nom: "Usine", onglet: "ambiances", groupe: "Tes ambiances", fichier: "sons/usine.mp3", boucle: true, mots: "machine industrie atelier travail" },
-  { nom: "Port de pêche", onglet: "ambiances", groupe: "Tes ambiances", fichier: "sons/port.mp3", boucle: true, mots: "mer bateau mouettes quai bord de mer" },
-  { nom: "Travaux", onglet: "ambiances", groupe: "Tes ambiances", fichier: "sons/travaux.mp3", boucle: true, mots: "chantier marteau perceuse BTP" },
-  { nom: "Pluie", onglet: "ambiances", groupe: "Sons de test", test: "pluie", boucle: true, mots: "orage averse météo" },
+  // ---- Totem : playlist « Totem » d'Aurore (1 titre au 12/12/2026) ----
+  { nom: "Time To Dance", artiste: "The Shoes, ANTHONIN TERNANT", onglet: "totem", spotify: "https://open.spotify.com/track/3cOPHE0rv7550yTHIb344Z", duree: 196, mots: "totem danse" },
 
-  // ---- Bruitages : sons courts (à venir : sonnerie de téléphone, annonce SNCF…) ----
-  { nom: "Clap", onglet: "bruitages", groupe: "Sons de test", test: "clap", mots: "claquement mains coup" },
-  { nom: "Sonnette", onglet: "bruitages", groupe: "Sons de test", test: "sonnette", mots: "porte entrée ding dong visiteur" },
-  { nom: "Gong", onglet: "bruitages", groupe: "Sons de test", test: "gong", mots: "cloche fin signal" },
-  { nom: "Bravos", onglet: "bruitages", groupe: "Sons de test", test: "bravos", mots: "applaudissements public foule" }
+  // ---- Ambiances : sons en boucle (La Sonothèque, CC0, sauf Métro, Usine, Port de pêche, Travaux) ----
+  { nom: "Métro", onglet: "ambiances", groupe: "Ville", fichier: "sons/metro.mp3", boucle: true, mots: "train rame souterrain quai ville" },
+  { nom: "Travaux", onglet: "ambiances", groupe: "Ville", fichier: "sons/travaux.mp3", boucle: true, mots: "chantier marteau perceuse BTP" },
+  { nom: "Petite rue", onglet: "ambiances", groupe: "Ville", fichier: "sons/amb-petite-rue.mp3", boucle: true, mots: "ville quartier passants rue" },
+  { nom: "Paris la nuit", onglet: "ambiances", groupe: "Ville", fichier: "sons/amb-paris-nuit.mp3", boucle: true, mots: "ville nuit voitures circulation" },
+  { nom: "Marché", onglet: "ambiances", groupe: "Ville", fichier: "sons/amb-marche.mp3", boucle: true, mots: "commerçants foule place marché" },
+  { nom: "Gare", onglet: "ambiances", groupe: "Ville", fichier: "sons/amb-gare.mp3", boucle: true, mots: "train quai annonce voyageurs gare SNCF" },
+  { nom: "Foule", onglet: "ambiances", groupe: "Ville", fichier: "sons/amb-foule.mp3", boucle: true, mots: "monde soirée brouhaha discussions foule" },
+  { nom: "Usine", onglet: "ambiances", groupe: "Lieux", fichier: "sons/usine.mp3", boucle: true, mots: "machine industrie atelier travail" },
+  { nom: "Port de pêche", onglet: "ambiances", groupe: "Lieux", fichier: "sons/port.mp3", boucle: true, mots: "mer bateau mouettes quai bord de mer" },
+  { nom: "Bar", onglet: "ambiances", groupe: "Lieux", fichier: "sons/amb-bar.mp3", boucle: true, mots: "café bistrot comptoir verres bar" },
+  { nom: "Petit restaurant", onglet: "ambiances", groupe: "Lieux", fichier: "sons/amb-restaurant.mp3", boucle: true, mots: "repas couverts conversation restaurant" },
+  { nom: "Maison", onglet: "ambiances", groupe: "Lieux", fichier: "sons/amb-maison.mp3", boucle: true, mots: "intérieur appartement calme maison" },
+  { nom: "Hôpital", onglet: "ambiances", groupe: "Lieux", fichier: "sons/amb-hopital.mp3", boucle: true, mots: "clinique couloir soins maternité hôpital" },
+  { nom: "Cour de récré", onglet: "ambiances", groupe: "Lieux", fichier: "sons/amb-recre.mp3", boucle: true, mots: "école enfants cris jeux récréation" },
+  { nom: "Forêt", onglet: "ambiances", groupe: "Nature", fichier: "sons/amb-foret.mp3", boucle: true, mots: "bois arbres oiseaux nature" },
+  { nom: "Bord de mer", onglet: "ambiances", groupe: "Nature", fichier: "sons/amb-bord-de-mer.mp3", boucle: true, mots: "plage vagues mouettes océan sternes" },
+  { nom: "Campagne la nuit", onglet: "ambiances", groupe: "Nature", fichier: "sons/amb-campagne-nuit.mp3", boucle: true, mots: "grillons nuit champs été insectes" },
+  { nom: "Oiseaux du matin", onglet: "ambiances", groupe: "Nature", fichier: "sons/amb-oiseaux-matin.mp3", boucle: true, mots: "aube printemps chants réveil oiseaux" },
+  { nom: "Grotte", onglet: "ambiances", groupe: "Nature", fichier: "sons/amb-grotte.mp3", boucle: true, mots: "caverne gouttes souterrain écho" },
+  { nom: "Pluie", onglet: "ambiances", groupe: "Météo", fichier: "sons/amb-pluie.mp3", boucle: true, mots: "averse gouttes pluie été" },
+  { nom: "Orage", onglet: "ambiances", groupe: "Météo", fichier: "sons/amb-orage.mp3", boucle: true, mots: "tonnerre pluie tempête orage" },
+
+  // ---- Bruitages : sons courts (La Sonothèque) ----
+  { nom: "Téléphone à cadran", onglet: "bruitages", groupe: "Téléphone et porte", fichier: "sons/bru-telephone-cadran.mp3", mots: "sonnerie vieux téléphone appel" },
+  { nom: "Sonnerie de fixe", onglet: "bruitages", groupe: "Téléphone et porte", fichier: "sons/bru-sonnerie-fixe.mp3", mots: "téléphone sonnerie appel" },
+  { nom: "Marimba (iPhone)", onglet: "bruitages", groupe: "Téléphone et porte", fichier: "sons/bru-marimba.mp3", mots: "portable sonnerie iphone téléphone" },
+  { nom: "Ouverture (iPhone)", onglet: "bruitages", groupe: "Téléphone et porte", fichier: "sons/bru-ouverture.mp3", mots: "portable sonnerie iphone téléphone" },
+  { nom: "Toc toc", onglet: "bruitages", groupe: "Téléphone et porte", fichier: "sons/bru-toc-toc.mp3", mots: "frapper porte entrer" },
+  { nom: "Porte qui grince", onglet: "bruitages", groupe: "Téléphone et porte", fichier: "sons/bru-grincement.mp3", mots: "porte grincement horreur" },
+  { nom: "Porte qui claque", onglet: "bruitages", groupe: "Téléphone et porte", fichier: "sons/bru-porte-claque.mp3", mots: "porte claquer colère" },
+  { nom: "Carillon d'entrée", onglet: "bruitages", groupe: "Téléphone et porte", fichier: "sons/bru-carillon.mp3", mots: "sonnette magasin entrée ding dong" },
+  { nom: "Sonnette de comptoir", onglet: "bruitages", groupe: "Téléphone et porte", fichier: "sons/bru-sonnette-comptoir.mp3", mots: "hôtel accueil réception sonnette" },
+  { nom: "Cloche de boxe", onglet: "bruitages", groupe: "Cloches", fichier: "sons/bru-cloche-boxe.mp3", mots: "ring combat round match début fin" },
+  { nom: "Cloche d'église", onglet: "bruitages", groupe: "Cloches", fichier: "sons/bru-cloche-eglise.mp3", mots: "église mariage messe village" },
+  { nom: "Gong", onglet: "bruitages", groupe: "Cloches", fichier: "sons/bru-gong.mp3", mots: "gong asie fin" },
+  { nom: "12 coups de pendule", onglet: "bruitages", groupe: "Cloches", fichier: "sons/bru-pendule-12.mp3", mots: "minuit midi horloge heure" },
+  { nom: "Applaudissements", onglet: "bruitages", groupe: "Public", fichier: "sons/bru-applaudissements.mp3", mots: "bravo public salle applaudir" },
+  { nom: "Applaudissements courts", onglet: "bruitages", groupe: "Public", fichier: "sons/bru-applaudissements-courts.mp3", mots: "bravo public applaudir" },
+  { nom: "Réveil", onglet: "bruitages", groupe: "Alarmes et sirènes", fichier: "sons/bru-reveil.mp3", mots: "matin sonnerie réveil" },
+  { nom: "Alarme incendie", onglet: "bruitages", groupe: "Alarmes et sirènes", fichier: "sons/bru-alarme-incendie.mp3", mots: "feu évacuation alarme" },
+  { nom: "Buzzer", onglet: "bruitages", groupe: "Alarmes et sirènes", fichier: "sons/bru-buzzer.mp3", mots: "quiz jeu erreur faux" },
+  { nom: "Pompiers", onglet: "bruitages", groupe: "Alarmes et sirènes", fichier: "sons/bru-pompiers.mp3", mots: "sirène pin pon pompiers" },
+  { nom: "Gendarmerie", onglet: "bruitages", groupe: "Alarmes et sirènes", fichier: "sons/bru-gendarmerie.mp3", mots: "sirène police gendarmes" },
+  { nom: "Ambulance", onglet: "bruitages", groupe: "Alarmes et sirènes", fichier: "sons/bru-ambulance.mp3", mots: "sirène samu urgence ambulance" },
+  { nom: "Coq", onglet: "bruitages", groupe: "Animaux", fichier: "sons/bru-coq.mp3", mots: "ferme matin cocorico coq" },
+  { nom: "Chien", onglet: "bruitages", groupe: "Animaux", fichier: "sons/bru-chien.mp3", mots: "aboiement chien ouaf" },
+  { nom: "Chat", onglet: "bruitages", groupe: "Animaux", fichier: "sons/bru-chat.mp3", mots: "miaulement chat miaou" },
+  { nom: "Vache", onglet: "bruitages", groupe: "Animaux", fichier: "sons/bru-vache.mp3", mots: "ferme meuh vache" },
+  { nom: "Cheval", onglet: "bruitages", groupe: "Animaux", fichier: "sons/bru-cheval.mp3", mots: "hennissement cheval" },
+  { nom: "Mouton", onglet: "bruitages", groupe: "Animaux", fichier: "sons/bru-mouton.mp3", mots: "bêlement mouton ferme" },
+  { nom: "Boing", onglet: "bruitages", groupe: "Comique", fichier: "sons/bru-boing.mp3", mots: "cartoon ressort rebond" },
+  { nom: "Klaxon poire", onglet: "bruitages", groupe: "Comique", fichier: "sons/bru-klaxon-poire.mp3", mots: "clown pouet cartoon" },
+  { nom: "Langue de belle-mère", onglet: "bruitages", groupe: "Comique", fichier: "sons/bru-langue-belle-mere.mp3", mots: "fête anniversaire mirliton" },
+  { nom: "Corne de brume", onglet: "bruitages", groupe: "Comique", fichier: "sons/bru-corne-brume.mp3", mots: "stade supporter corne" },
+  { nom: "Cœur", onglet: "bruitages", groupe: "Corps", fichier: "sons/bru-coeur.mp3", mots: "battements coeur stress amour" },
+  { nom: "Ronflements", onglet: "bruitages", groupe: "Corps", fichier: "sons/bru-ronflements.mp3", mots: "dormir sommeil ronfler" },
+  { nom: "Bisous", onglet: "bruitages", groupe: "Corps", fichier: "sons/bru-bisous.mp3", mots: "baiser amour bisou" },
+  { nom: "Éternuement", onglet: "bruitages", groupe: "Corps", fichier: "sons/bru-eternuement.mp3", mots: "atchoum rhume" },
+  { nom: "Toux", onglet: "bruitages", groupe: "Corps", fichier: "sons/bru-toux.mp3", mots: "tousser malade" },
+  { nom: "Rots", onglet: "bruitages", groupe: "Corps", fichier: "sons/bru-rots.mp3", mots: "roter repas" },
+  { nom: "Verre qui éclate", onglet: "bruitages", groupe: "Divers", fichier: "sons/bru-verre-casse.mp3", mots: "casse verre bris" },
+  { nom: "Tchin-tchin", onglet: "bruitages", groupe: "Divers", fichier: "sons/bru-tchin.mp3", mots: "trinquer champagne verre fête" },
+  { nom: "Tic-tac", onglet: "bruitages", groupe: "Divers", fichier: "sons/bru-tic-tac.mp3", mots: "horloge temps attente" },
+  { nom: "Minuteur", onglet: "bruitages", groupe: "Divers", fichier: "sons/bru-minuteur.mp3", mots: "bombe cuisine compte à rebours" },
+  { nom: "Klaxon de camion", onglet: "bruitages", groupe: "Divers", fichier: "sons/bru-klaxon-camion.mp3", mots: "route voiture klaxon" },
+  { nom: "Électrocardiogramme", onglet: "bruitages", groupe: "Divers", fichier: "sons/bru-ecg.mp3", mots: "hôpital arrêt cardiaque bip mort" },
+  { nom: "Appareil photo", onglet: "bruitages", groupe: "Divers", fichier: "sons/bru-photo.mp3", mots: "photo flash paparazzi déclencheur" },
+  { nom: "Jingle SNCF", onglet: "bruitages", groupe: "Divers", fichier: "sons/bru-jingle-sncf.mp3", mots: "gare train annonce sncf" }
 ];
