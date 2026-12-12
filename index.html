@@ -236,12 +236,11 @@ code{overflow-wrap:anywhere;font-size:13px;color:#F8DDB0}
 <span class="fl">Écran</span><div class="seg" id="wk"></div>
 <p class="info" id="diag"></p>
 </section>
-<p class="info">Sampler La Grappe, version 3.3 du 12 décembre 2026 : onglet Totem et chrono. Appui long sur une tuile pour l'épingler dans « Sous la main ».</p>
+<p class="info">Sampler La Grappe, version 3.4 du 12 décembre 2026 : sons de La Sonothèque. Appui long sur une tuile pour l'épingler dans « Sous la main ».</p>
 </div>
 </div>
 <div class="toast" id="toast" hidden></div>
 
-<script src="sons-test.js"></script>
 <script src="bibliotheque.js"></script>
 <script>
 {
@@ -521,7 +520,7 @@ function closeSearch(){SEARCH.on=false;document.querySelector('.lib').classList.
 let cacheInfo=null;
 async function cacheCheck(){
   if(framed||!('caches' in window)||!('serviceWorker' in navigator)){cacheInfo={na:true};return;}
-  const urls=['./','bibliotheque.js','sons-test.js',...ITEMS.filter(i=>i.file).map(i=>i.file)];let n=0;
+  const urls=['./','bibliotheque.js',...ITEMS.filter(i=>i.file).map(i=>i.file)];let n=0;
   for(const u of urls){try{if(await caches.match(u,{ignoreSearch:true}))n++;}catch(e){}}
   cacheInfo={n,total:urls.length,ctrl:!!navigator.serviceWorker.controller};
 }
