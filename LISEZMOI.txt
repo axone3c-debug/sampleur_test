@@ -1,7 +1,10 @@
-﻿Sampler La Grappe : version 3.2 du 8 décembre 2026
+﻿Sampler La Grappe : version 3.3 du 12 décembre 2026
 
 Adresse : https://axone3c-debug.github.io/sampleur_test/ (déjà déclarée dans l'appli Spotify)
 
+Version 3.3 : onglet Totem et chrono.
+- Totem : un onglet de musiques Spotify, comme le Show, rempli avec la playlist « Totem » d'Aurore. Au 12 décembre elle ne contient qu'un titre (Time To Dance). Spotify ne laisse pas le sampler relire une playlist qui n'est pas au compte connecté : quand Aurore ajoute des titres, demander à Claude de mettre bibliotheque.js à jour. Le niveau « Show et Totem » des réglages règle les deux.
+- Chrono : en haut de la colonne En cours, visible partout. Toucher les chiffres pour lancer ou mettre en pause, le bouton ↺ pour remettre à zéro (s'il tournait, il repart de 0:00). STOP TOUT ne l'arrête pas. Il compte sur l'horloge du téléphone : il reste juste si l'écran se met en veille ou si la page se recharge.
 Version 3.2 : le sampler passe aux couleurs de La Grappe (prune du logo, ambre, vert de pampre, polices Big Shoulders et Atkinson) et prend une nouvelle icône en grappe.
 Version 3.1 : le bouton « Au hasard » est retiré du Show.
 Sur l'iPhone, si l'ancienne icône reste sur l'écran d'accueil, supprime-la et ajoute-la de nouveau depuis Safari.

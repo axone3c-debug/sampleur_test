@@ -93,6 +93,8 @@ window.BIBLIO = [
   { nom: "Ça plane pour moi", artiste: "Guillaume Canet", onglet: "show", ligne: "Fin", spotify: "https://open.spotify.com/track/0loUWQgZNwsqvaK25twmzx", duree: 187 },
 
   // ---- Ambiances : sons en boucle ----
+  // Onglet Totem : playlist « Totem » d'Aurore (1 titre au 12/12/2026)
+  { nom: "Time To Dance", artiste: "The Shoes, ANTHONIN TERNANT", onglet: "totem", spotify: "https://open.spotify.com/track/3cOPHE0rv7550yTHIb344Z", duree: 196, mots: "totem danse" },
   { nom: "Métro", onglet: "ambiances", groupe: "Tes ambiances", fichier: "sons/metro.mp3", boucle: true, mots: "train rame souterrain quai ville" },
   { nom: "Usine", onglet: "ambiances", groupe: "Tes ambiances", fichier: "sons/usine.mp3", boucle: true, mots: "machine industrie atelier travail" },
   { nom: "Port de pêche", onglet: "ambiances", groupe: "Tes ambiances", fichier: "sons/port.mp3", boucle: true, mots: "mer bateau mouettes quai bord de mer" },
