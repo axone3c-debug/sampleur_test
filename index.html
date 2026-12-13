@@ -255,7 +255,7 @@ code{overflow-wrap:anywhere;font-size:13px;color:#F8DDB0}
 <p class="info" id="diag"></p>
 </section>
 <div id="credits" class="credits"></div>
-<p class="info" id="verTxt">Sampler La Grappe, version 4.0 du 12 décembre 2026 : onglet Spotify unique, familles et sous-familles, 213 musiques Pur, 362 ambiances et bruitages. Appui long sur une tuile pour l'épingler dans « Sous la main ».</p>
+<p class="info" id="verTxt">Sampler La Grappe, version 4.1 du 13 décembre 2026 : un appui sur un bruitage qui joue l'arrête. Version 4.0 : onglet Spotify unique, familles et sous-familles, 213 musiques Pur, 362 ambiances et bruitages. Appui long sur une tuile pour l'épingler dans « Sous la main ».</p>
 </div>
 </div>
 <div class="toast" id="toast" hidden></div>
@@ -353,7 +353,7 @@ function playLoc(it){
 }
 function stopLoc(id,instant){
   const v=voices.get(id);if(!v||v.stopping)return;v.stopping=true;
-  const f=instant?0:SET.fadeOut,n=ctx.currentTime;
+  const f=typeof instant==='number'?instant:instant?0:SET.fadeOut,n=ctx.currentTime;
   v.g.gain.cancelScheduledValues(n);v.g.gain.setValueAtTime(v.g.gain.value,n);
   if(f>0)v.g.gain.linearRampToValueAtTime(0,n+f);
   try{v.src.stop(n+f+.02);}catch(e){}
@@ -646,7 +646,7 @@ function onTiles(e){
   const b=e.target.closest('.tile');if(!b)return;const it=BYID[b.dataset.id];if(!it)return;
   if(SEARCH.on)$('q').blur();
   if(it.kind==='sp'){if(SP.cur&&SP.cur.id===it.id&&!SP.cur.stopping)stopSp();else playSp(it);}
-  else{const v=voices.get(it.id);if(v&&!v.stopping){if(it.tab==='bruitages'){stopLoc(it.id,true);playLoc(it);}else stopLoc(it.id);}else playLoc(it);}
+  else{const v=voices.get(it.id);if(v&&!v.stopping){if(it.tab==='bruitages')stopLoc(it.id,.12);else stopLoc(it.id);}else playLoc(it);}
 }
 function lpStart(e){const t=e.target.closest('.tile');if(!t)return;const id=t.dataset.id;lp={x:e.clientX,y:e.clientY,timer:setTimeout(()=>{lp=null;suppress=true;togglePin(id);setTimeout(()=>suppress=false,700);},550)};}
 function lpEnd(){if(lp){clearTimeout(lp.timer);lp=null;}}

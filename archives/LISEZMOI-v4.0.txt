@@ -1,0 +1,57 @@
+﻿Sampler La Grappe : version 4.0 du 12 décembre 2026
+
+Adresse : https://axone3c-debug.github.io/sampleur_test/ (déjà déclarée dans l'appli Spotify)
+
+Version 4.0 : tout est rangé en familles et sous-familles.
+- Quatre onglets : Spotify, Pur, Ambiances, Bruitages.
+- Spotify : Show et Totem ne font plus qu'un. En haut, les moments du show (Ouverture, Présentation, Début d'impro, Caucus, Fin d'impro, Fin), avec les titres de la playlist « impro » reclassés selon leur usage. Dessous, les titres Totem rangés par émotion (Amour, Tristesse, Joie et fête, Suspense, Action, Peur, Calme, Rétro, Voyage).
+- ♪ sur une tuile Spotify : titre sans paroles. Repéré par le titre Spotify (« Instrumental ») ou par la nature du morceau (musique de film, jazz, classique). Quatre titres restent à vérifier à l'écoute : Les moulins de mon cœur (Michel Legrand), Lonesome Bop (Mano Negra), Kilt (Celtik), Last Night (Madison's Band). Pour ajouter ♪ : instru: true sur la ligne du titre dans bibliotheque.js.
+- Pur : 12 familles, chacune en sous-familles. Amour (tendre, romantique, passion), Tristesse (mélancolie, drame, nostalgie), Joie et fête (joyeux, fête, victoire), Comédie (burlesque, malice, maladresse), Suspense (enquête, espionnage, tension), Action (poursuite, combat, épique), Peur (angoisse, horreur, mystère), Calme (rêverie, méditation, nature), Rétro (ragtime, swing et jazz, cabaret), Voyage (latino, orient, asie, celtique, western), Contes (merveilleux, berceuse, cirque), Futur (science-fiction, électro).
+- Pur passe de 34 à 213 musiques, toutes de Kevin MacLeod (incompetech.com), sans paroles, d'au moins 1 min 30, coupées à 3 min 30 au plus avec un fondu.
+- Ambiances : 106, en Ville, Intérieurs, Fêtes, Nature, Météo, Ailleurs et étrange. Nouvelles : dans une voiture, dans le train, sur un bateau, aéroport, stade, jungle, désert, taverne, vieux navire, feu de camp, fête foraine, cantine...
+- Bruitages : 256, en 12 familles (Maison, Corps et voix, Public, Animaux, Transports, Alarmes et signaux, Bagarre et action, Jeux et sport, Comique, Ville et chantier, Frissons et SF, Musique). Nouveaux : pas (talons, course, neige, parquet), chasse d'eau, machine à écrire, pop-corn, tondeuse qui ne démarre pas, chut, Joyeux anniversaire, Marche nuptiale sifflée...
+- Rangée de familles : sous les onglets, une puce par famille. Un appui fait défiler jusqu'à la famille. La famille en vue est surlignée.
+- Recherche : trouve aussi les familles et sous-familles (« polar », « western », « pluie ») et « sans paroles ».
+- Téléchargement : bruitages et ambiances sont gardés dans le téléphone dès l'ouverture. Les musiques Pur se chargent au premier appui, puis restent dans le téléphone. Le bouton « Tout télécharger », dans « Avant le spectacle », les garde toutes d'avance : à faire en wifi, écran allumé, pour une salle qui capte mal. La liste « Avant le spectacle » indique combien de musiques sont déjà gardées.
+- Les mises à jour suivantes ne retéléchargent plus tous les sons, seulement les nouveaux.
+- Crédits : en bas des réglages, la liste des musiques Pur jouées ce soir, à citer en fin de spectacle. La liste complète est dans CREDITS.txt.
+- « Sous la main » et les titres joués repartent à zéro avec cette version.
+Version 3.5 : onglet Pur, nouvelle playlist Totem, 220 sons.
+- Pur : 34 musiques sans paroles d'au moins 1 min 30 (coupées à 3 min 30 au plus, avec un fondu), de Kevin MacLeod (incompetech.com). Licence Creative Commons BY 4.0 : crédit obligatoire, à citer en fin de spectacle. La liste à lire est en bas des réglages et dans CREDITS.txt.
+- Totem : la playlist « totem 20112026 » (32 titres Spotify), rangée en Énergie, Émotion, Suspense et action, Rétro et jazz.
+- Ambiances : 58, rangées en Ville, Lieux, Campagne, Nature, Fêtes, Étrange, Météo.
+- Bruitages : 167, dont 19 de Freesound (sons en CC0, sans crédit) : rires et huées du public, trombone triste, tadaa, bonne et mauvaise réponse, loup, lion...
+- Rots est retiré.
+- Mémoire du téléphone : les sons courts sont prêts dès l'ouverture ; les ambiances et les musiques se chargent au premier appui (une fraction de seconde), et le téléphone n'en garde qu'une quinzaine de minutes à la fois.
+- Tous les sons sont en mono, comme l'enceinte de la troupe.
+- Hors ligne : les sons pèsent environ 150 Mo. Après la mise à jour, ouvrir le sampler en wifi et le laisser ouvert quelques minutes, puis vérifier « Hors ligne » dans « Avant le spectacle ».
+Version 3.4 : 62 sons de La Sonothèque (lasonotheque.org, sons gratuits et libres de droits).
+- Ambiances : 17 nouvelles, rangées en Ville, Lieux, Nature et Météo avec tes 4 sons (Métro, Usine, Port de pêche, Travaux). Chacune est coupée à 1 min 30 au plus et boucle sans à-coup.
+- Bruitages : 45, rangés par familles (téléphone et porte, cloches, public, alarmes et sirènes, animaux, comique, corps, divers). Les sonneries iPhone (Marimba, Ouverture) appartiennent à Apple et le jingle SNCF à la SNCF : ils sont là à ta demande.
+- Niveaux harmonisés. Les sons de test fabriqués par Claude sont retirés (gardés dans archives).
+- Mode hors ligne : les sons pèsent environ 45 Mo. À la première ouverture après la mise à jour, rester en wifi et laisser la page ouverte une minute, puis vérifier « Hors ligne » dans « Avant le spectacle ».
+Version 3.3 : onglet Totem et chrono.
+- Totem : un onglet de musiques Spotify, comme le Show, rempli avec la playlist « Totem » d'Aurore. Au 12 décembre elle ne contient qu'un titre (Time To Dance). Spotify ne laisse pas le sampler relire une playlist qui n'est pas au compte connecté : quand Aurore ajoute des titres, demander à Claude de mettre bibliotheque.js à jour. Le niveau « Show et Totem » des réglages règle les deux.
+- Chrono : en haut de la colonne En cours, visible partout. Toucher les chiffres pour lancer ou mettre en pause, le bouton ↺ pour remettre à zéro (s'il tournait, il repart de 0:00). STOP TOUT ne l'arrête pas. Il compte sur l'horloge du téléphone : il reste juste si l'écran se met en veille ou si la page se recharge.
+Version 3.2 : le sampler passe aux couleurs de La Grappe (prune du logo, ambre, vert de pampre, polices Big Shoulders et Atkinson) et prend une nouvelle icône en grappe.
+Version 3.1 : le bouton « Au hasard » est retiré du Show.
+Sur l'iPhone, si l'ancienne icône reste sur l'écran d'accueil, supprime-la et ajoute-la de nouveau depuis Safari.
+
+Nouveautés de la version 3
+- Recherche : la loupe en haut. Quelques lettres suffisent : nom, artiste, moment, ambiance ou mot-clé (« chantier » trouve Travaux, « porte » trouve Sonnette). Entrée lance le premier résultat.
+- Sous la main : appui long sur une tuile pour l'épingler (8 sons au plus). La rangée reste visible sur tous les onglets. Nouvel appui long pour la retirer.
+- Titres joués : grisés et cochés dans le Show. Remise à zéro dans les réglages, partie « Avant le spectacle ».
+- Bruitages : retoucher un bruitage qui joue le relance depuis le début.
+- Avant le spectacle : en haut des réglages, une liste de contrôle (Spotify, réseau, sons, hors ligne, écran, session audio) et un bouton « Tester le son ». La pastille sur la roue crantée est verte quand tout est prêt, orange sinon.
+- Hors ligne : après une première ouverture avec réseau, la page et les sons restent dans le téléphone. Sans réseau, tout marche sauf Spotify.
+
+Mettre le sampler sur l'écran d'accueil (iPhone)
+Dans Safari, ouvrir l'adresse, bouton Partager, puis « Sur l'écran d'accueil ».
+À tester : depuis l'icône, il faut se reconnecter à Spotify, et la connexion peut ne pas aboutir sur iPhone. Dans ce cas, utiliser le sampler dans Safari : le mode hors ligne y marche aussi.
+
+Mettre à jour le dépôt
+« Ajouter un fichier », puis « Téléverser des fichiers ». Glisser le CONTENU du dossier décompressé, pas le dossier lui-même. Puis « Valider les modifications ».
+Pour une prochaine version, changer la ligne VERSION au début de sw.js, sinon les téléphones gardent l'ancienne.
+
+Changer un son de famille ou ajouter des mots-clés
+Ouvrir bibliotheque.js avec le Bloc-notes : « famille » et « sous » pour le rangement, « mots » pour la recherche, « instru: true » pour le ♪. L'ordre des lignes donne l'ordre à l'écran. Ou demander à Claude.

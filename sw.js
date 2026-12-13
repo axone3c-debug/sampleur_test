@@ -2,7 +2,7 @@
 // Changer VERSION à chaque mise en ligne pour que les téléphones prennent la nouvelle page.
 // Les sons vivent dans un cache à part (SONS) qui survit aux mises à jour : seuls les sons nouveaux se téléchargent.
 // Un son modifié doit changer de nom de fichier, sinon le téléphone garde l'ancien.
-const VERSION = 'sampler-4.0';
+const VERSION = 'sampler-4.1';
 const SONS = 'sampler-sons';
 const FONTS = 'sampler-polices';
 const CORE = ['./', 'index.html', 'bibliotheque.js', 'manifest.webmanifest',

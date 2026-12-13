@@ -1,6 +1,8 @@
-﻿Sampler La Grappe : version 4.0 du 12 décembre 2026
+﻿Sampler La Grappe : version 4.1 du 13 décembre 2026
 
 Adresse : https://axone3c-debug.github.io/sampleur_test/ (déjà déclarée dans l'appli Spotify)
+
+Version 4.1 : un appui sur un bruitage qui joue l'arrête (fondu très court). Un nouvel appui le relance depuis le début.
 
 Version 4.0 : tout est rangé en familles et sous-familles.
 - Quatre onglets : Spotify, Pur, Ambiances, Bruitages.
