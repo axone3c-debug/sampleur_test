@@ -1,47 +1,252 @@
-﻿Crédits musicaux du sampler La Grappe (à citer en fin de spectacle)
+﻿Crédits musicaux du sampler La Grappe
+
+À citer en fin de spectacle : les musiques Pur jouées ce soir. Leur liste s'affiche en bas des réglages du sampler.
 
 Musiques de Kevin MacLeod (incompetech.com)
 Licence Creative Commons : By Attribution 4.0
 http://creativecommons.org/licenses/by/4.0/
 
-Titres :
-- « Funkorama »
-- « Hustle »
-- « Monkeys Spinning Monkeys »
-- « Pixel Peeker Polka - faster » (dans le sampler : Pixel Peeker Polka)
-- « Aces High »
-- « Son of a Rocket »
-- « Life of Riley »
-- « Cipher »
-- « Gymnopedie No. 1 » (dans le sampler : Gymnopédie n° 1)
-- « Prelude in C (BWV 846) » (dans le sampler : Prélude en do majeur)
-- « Peaceful Desolation »
-- « Dreamer »
-- « Sad Trio »
-- « Touching Moments Four - Melody » (dans le sampler : Touching Moments)
-- « Danse Morialta »
-- « Night on the Docks - Piano » (dans le sampler : Night on the Docks (piano))
-- « Investigations »
-- « Sneaky Snitch »
-- « Spy Glass »
-- « Hidden Agenda »
-- « Volatile Reaction »
-- « Five Armies »
-- « Hitman »
-- « Gathering Darkness »
-- « Scheming Weasel (slower version) » (dans le sampler : Scheming Weasel)
-- « The Entertainer »
-- « Maple Leaf Rag »
-- « Hep Cats »
-- « Bossa Antigua »
-- « Samba Isobel »
-- « Tango de Manzana »
-- « Kool Kats »
-- « Night on the Docks - Sax » (dans le sampler : Night on the Docks (sax))
-- « Grand Dark Waltz Trio Allegro » (dans le sampler : Grand Dark Waltz)
-
 Formule courte à lire au micro :
 « Musiques de Kevin MacLeod, sur incompetech.com, sous licence Creative Commons. »
+
+Liste complète (213 titres), par famille :
+
+Amour
+- « Touching Moments Four - Melody » (dans le sampler : Touching Moments)
+- « There is Romance »
+- « Reawakening »
+- « Gymnopedie No. 2 »
+- « Promises to Keep »
+- « Almost New »
+- « In Your Arms »
+- « Canon in D for Two Harps »
+- « Fireflies and Stardust »
+- « Court of the Queen »
+- « Backbay Lounge »
+- « Night in Venice »
+- « Tango de Manzana »
+- « Sardana »
+- « Verano Sensual »
+- « Sancho Panza gets a Latte »
+- « Suave Standpipe »
+
+Tristesse
+- « Gymnopedie No. 1 » (dans le sampler : Gymnopédie n° 1)
+- « Peaceful Desolation »
+- « Heavy Heart »
+- « Relent »
+- « Plaint »
+- « Cryptic Sorrow »
+- « Past Sadness »
+- « Sad Trio »
+- « Wounded »
+- « Despair and Triumph »
+- « Hero Down »
+- « Man Down »
+- « Funeral March for Brass »
+- « Danse Morialta »
+- « Night on the Docks - Piano » (dans le sampler : Night on the Docks (piano))
+- « Rains Will Fall »
+- « Sincerely »
+- « Midnight Tale »
+- « The Parting »
+
+Joie et fête
+- « Son of a Rocket »
+- « Life of Riley »
+- « Nothing Broken »
+- « Carefree »
+- « Somewhere Sunny (ver 2) »
+- « Happy Bee »
+- « Daily Beetle »
+- « Funkorama »
+- « Hustle »
+- « Aces High »
+- « Funky Chunk »
+- « Disco con Tutti »
+- « Enter the Party »
+- « Street Party »
+- « Got Funk »
+- « Heroic Age »
+- « Egmont Overture Finale »
+- « Pinball Spring »
+- « Second Coming - no percussion »
+- « Waunobe March »
+
+Comédie
+- « Monkeys Spinning Monkeys »
+- « Pixel Peeker Polka - faster » (dans le sampler : Pixel Peeker Polka)
+- « Run Amok »
+- « Royal Banana »
+- « Lively Lumpsucker »
+- « Wagon Wheel »
+- « Meatball Parade »
+- « Sneaky Snitch »
+- « Scheming Weasel (slower version) » (dans le sampler : Scheming Weasel)
+- « Sneaky »
+- « March of the Spoons »
+- « Marty Gots a Plan »
+- « Mischief Maker »
+- « Sergio's Magic Dustbin »
+- « The Builder »
+- « Mister Exposition »
+- « Quirky Dog »
+- « Petulant March »
+
+Suspense
+- « Investigations »
+- « Night on the Docks - Sax » (dans le sampler : Night on the Docks (sax))
+- « Half Mystery »
+- « Mystery Sax »
+- « Deadly Roulette »
+- « Bass Walker »
+- « Sunday Dub »
+- « Spy Glass »
+- « Covert Affair »
+- « Spy Groove »
+- « Surf Inspector »
+- « Stealth Groover »
+- « Ready Aim Fire »
+- « Hidden Agenda »
+- « I Can Feel it Coming »
+- « Constance »
+- « Crypto »
+- « Urban Gauntlet »
+- « Long Time Coming »
+
+Action
+- « Volatile Reaction »
+- « Le Grand Chase »
+- « Hot Pursuit »
+- « Outfoxing the Fox »
+- « Chase »
+- « Hitman »
+- « Stoneworld Battle »
+- « Curse of the Scarab »
+- « Movement Proposition »
+- « Failing Defense »
+- « Aggressor »
+- « Five Armies »
+- « At Launch »
+- « Call to Adventure »
+- « Adventures in Adventureland »
+- « Noble Race »
+
+Peur
+- « Gathering Darkness »
+- « Darkest Child »
+- « This House »
+- « Dark Times »
+- « Giant Wyrm »
+- « SCP-x2x (Unseen Presence) »
+- « Welcome to HorrorLand »
+- « Bent and Broken »
+- « Shadowlands 3 - Machine »
+- « Zombie Chase »
+- « Danse Macabre »
+- « Mysterioso March »
+- « Ghost Story »
+- « Secrets of the Schoolyard »
+- « Morgana Rides »
+- « Lightless Dawn »
+
+Calme
+- « Prelude in C (BWV 846) » (dans le sampler : Prélude en do majeur)
+- « Dreamer »
+- « Fresh Air »
+- « Dream Culture »
+- « Dreams Become Real »
+- « Clear Air »
+- « That Zen Moment »
+- « Meditation Impromptu 01 »
+- « Meditation Impromptu 02 »
+- « Soaring »
+- « Ethereal Relaxation »
+- « Morning »
+- « River Flute »
+- « Eastminster »
+- « Rainbows »
+- « Sunshine »
+
+Rétro
+- « The Entertainer »
+- « Maple Leaf Rag »
+- « Fig Leaf Rag »
+- « Frogs Legs Rag »
+- « Olde Timey »
+- « Hyperfun »
+- « Hep Cats »
+- « Kool Kats »
+- « Long Stroll »
+- « DarxieLand »
+- « Deuces »
+- « Apero Hour »
+- « Grand Dark Waltz Trio Allegro » (dans le sampler : Grand Dark Waltz)
+- « Duet Musette »
+- « Gaslamp Funworks »
+- « Meanwhile in Bavaria »
+- « Bushwick Tarantella »
+
+Voyage
+- « Bossa Antigua »
+- « Samba Isobel »
+- « BossaBossa »
+- « Arroz Con Pollo »
+- « Carnivale Intrigue »
+- « No Frills Salsa »
+- « No Frills Cumbia »
+- « Del Rio Bravo »
+- « Mystery Bazaar »
+- « Hidden Wonders »
+- « Jalandhar »
+- « Desert of Lost Souls »
+- « Derp Nugget »
+- « Ripples »
+- « Shenyang »
+- « Guzheng City »
+- « Ishikari Lore »
+- « Mountain Emperor »
+- « Finding Movement »
+- « Galway »
+- « Fiddles McGinty »
+- « Achaidh Cheide »
+- « Celtic Impulse »
+- « Club Seamus »
+- « Hidden Past »
+- « Bama Country »
+- « Still Pickin »
+- « River Valley Breakdown »
+- « Pale Rider »
+- « Neo Western »
+- « Hillbilly Swing »
+
+Contes
+- « The Snow Queen »
+- « Enchanted Valley »
+- « Dance of the Sugar Plum Fairy »
+- « The Path of the Goblin King »
+- « Frost Waltz »
+- « Adeste Fideles Waltz »
+- « Melodie Victoria »
+- « Industrial Music Box »
+- « Jellyfish in Space »
+- « Waltz of the Carnies »
+- « One-eyed Maestro »
+- « Merry Go »
+- « Tenebrous Brothers Carnival - Snake Lady »
+
+Futur
+- « Space Jazz »
+- « Phantom from Space »
+- « Space 1990 »
+- « Space Fighter Loop »
+- « Robobozo »
+- « Cipher »
+- « Rollin at 5 - electronic »
+- « Mighty Like Us »
+- « Ouroboros »
+- « Blipotron »
+- « Shiny Tech »
 
 Autres sons (sans crédit obligatoire) :
 - La Sonothèque (lasonotheque.org, Joseph Sardin) : sons gratuits et libres de droits
