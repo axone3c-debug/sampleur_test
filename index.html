@@ -236,6 +236,7 @@ code{overflow-wrap:anywhere;font-size:13px;color:#F8DDB0}
 <section class="blk"><h3>Fondus</h3>
 <span class="fl">Fondu d'entrée</span><div class="seg" id="sfIn"></div>
 <span class="fl">Fondu de sortie</span><div class="seg" id="sfOut"></div>
+<p class="info">Les bruitages n'ont jamais de fondu : ils partent et s'arrêtent net.</p>
 <p class="info ios">Sur iPhone, les fondus ne s'appliquent qu'aux sons locaux : un titre Spotify démarre et s'arrête net.</p>
 </section>
 <section class="blk"><h3>Talk over</h3>
@@ -255,7 +256,7 @@ code{overflow-wrap:anywhere;font-size:13px;color:#F8DDB0}
 <p class="info" id="diag"></p>
 </section>
 <div id="credits" class="credits"></div>
-<p class="info" id="verTxt">Sampler La Grappe, version 4.1 du 13 décembre 2026 : un appui sur un bruitage qui joue l'arrête. Version 4.0 : onglet Spotify unique, familles et sous-familles, 213 musiques Pur, 362 ambiances et bruitages. Appui long sur une tuile pour l'épingler dans « Sous la main ».</p>
+<p class="info" id="verTxt">Sampler La Grappe, version 4.2 du 13 décembre 2026 : un appui sur un bruitage qui joue l'arrête net, sans fondu. Version 4.0 : onglet Spotify unique, familles et sous-familles, 213 musiques Pur, 362 ambiances et bruitages. Appui long sur une tuile pour l'épingler dans « Sous la main ».</p>
 </div>
 </div>
 <div class="toast" id="toast" hidden></div>
@@ -344,7 +345,7 @@ function playLoc(it){
   if(ctx.state!=='running')ctx.resume().catch(()=>{});
   const src=ctx.createBufferSource();src.buffer=b;src.loop=it.loop;
   const g=ctx.createGain(),n=ctx.currentTime;src.connect(g);g.connect(BUS[it.tab]||BUS.bruitages);
-  if(SET.fadeIn>0){g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(1,n+SET.fadeIn);}
+  if(SET.fadeIn>0&&it.tab!=='bruitages'){g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(1,n+SET.fadeIn);}
   if(it.loop){src.loopStart=it.ls;src.loopEnd=it.le;}
   const off=Math.min(Math.max(it.ls,it.debut),Math.max(0,it.le-.05));src.start(0,off);
   const v={src,g,t0:n,off,ls:it.ls,dur:it.le-it.ls,loop:it.loop,stopping:false};
@@ -353,7 +354,8 @@ function playLoc(it){
 }
 function stopLoc(id,instant){
   const v=voices.get(id);if(!v||v.stopping)return;v.stopping=true;
-  const f=typeof instant==='number'?instant:instant?0:SET.fadeOut,n=ctx.currentTime;
+  const sec=instant||(BYID[id]&&BYID[id].tab==='bruitages'); /* bruitages : jamais de fondu */
+  const f=sec?0:SET.fadeOut,n=ctx.currentTime;
   v.g.gain.cancelScheduledValues(n);v.g.gain.setValueAtTime(v.g.gain.value,n);
   if(f>0)v.g.gain.linearRampToValueAtTime(0,n+f);
   try{v.src.stop(n+f+.02);}catch(e){}
@@ -646,7 +648,7 @@ function onTiles(e){
   const b=e.target.closest('.tile');if(!b)return;const it=BYID[b.dataset.id];if(!it)return;
   if(SEARCH.on)$('q').blur();
   if(it.kind==='sp'){if(SP.cur&&SP.cur.id===it.id&&!SP.cur.stopping)stopSp();else playSp(it);}
-  else{const v=voices.get(it.id);if(v&&!v.stopping){if(it.tab==='bruitages')stopLoc(it.id,.12);else stopLoc(it.id);}else playLoc(it);}
+  else{const v=voices.get(it.id);if(v&&!v.stopping){stopLoc(it.id);}else playLoc(it);}
 }
 function lpStart(e){const t=e.target.closest('.tile');if(!t)return;const id=t.dataset.id;lp={x:e.clientX,y:e.clientY,timer:setTimeout(()=>{lp=null;suppress=true;togglePin(id);setTimeout(()=>suppress=false,700);},550)};}
 function lpEnd(){if(lp){clearTimeout(lp.timer);lp=null;}}
