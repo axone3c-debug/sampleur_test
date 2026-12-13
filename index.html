@@ -38,7 +38,6 @@ h1,h2,h3{margin:0;line-height:1.1}
 .liveHead h1{font:800 21px/1 var(--disp);text-transform:uppercase;letter-spacing:.02em}
 .count{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--ink);color:var(--bg);font:700 12px/22px 'Atkinson Hyperlegible',sans-serif;text-align:center}
 .chrono{flex:none;display:flex;gap:6px;height:48px}
-.credits{margin:14px 0 4px;font-size:12px;line-height:1.5;color:var(--mut)}.credits b{color:var(--soft);display:block;margin-bottom:2px;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
 .chT{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--deep);color:var(--mut);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .chT span{font:700 26px/1 var(--mono);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .chT small{margin-left:auto;white-space:nowrap;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
@@ -255,8 +254,7 @@ code{overflow-wrap:anywhere;font-size:13px;color:#F8DDB0}
 <span class="fl">Écran</span><div class="seg" id="wk"></div>
 <p class="info" id="diag"></p>
 </section>
-<div id="credits" class="credits"></div>
-<p class="info" id="verTxt">Sampler La Grappe, version 4.2 du 13 décembre 2026 : un appui sur un bruitage qui joue l'arrête net, sans fondu. Version 4.0 : onglet Spotify unique, familles et sous-familles, 213 musiques Pur, 362 ambiances et bruitages. Appui long sur une tuile pour l'épingler dans « Sous la main ».</p>
+<p class="info" id="verTxt">Sampler La Grappe, version 4.3 du 13 décembre 2026 : bruitages sans fondu, plus de liste de crédits dans les réglages. Version 4.0 : onglet Spotify unique, familles et sous-familles, 213 musiques Pur, 362 ambiances et bruitages. Appui long sur une tuile pour l'épingler dans « Sous la main ».</p>
 </div>
 </div>
 <div class="toast" id="toast" hidden></div>
@@ -548,7 +546,7 @@ const SEARCH={on:false};
 const norm=x=>String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 ITEMS.forEach(it=>{it.idx=norm([label(it),it.artiste,it.famille,it.sous,it.section,TAB[it.tab].name,it.instru?'sans paroles instrumental':'',it.mots].join(' '));});
 function cntTxt(key){const [tab,f]=key.split('|'),its=ITEMS.filter(i=>i.tab===tab&&(i.famille||'Divers')===f),mus=tab==='spotify'||tab==='pur',j=mus?its.filter(i=>PLAYED.has(i.id)).length:0;return `${its.length} ${mus?'titre':'son'}${its.length>1?'s':''}${j?` · ${j} joué${j>1?'s':''}`:''}`;}
-function markPlayed(id){if(PLAYED.has(id))return;PLAYED.add(id);saveKeys('sampler-joues',PLAYED);if(BYID[id]&&BYID[id].credit&&typeof renderCredits==='function')renderCredits();const it=BYID[id];document.querySelectorAll('[data-cnt]').forEach(s=>s.textContent=cntTxt(s.dataset.cnt));paintTile(it);renderCheck();}
+function markPlayed(id){if(PLAYED.has(id))return;PLAYED.add(id);saveKeys('sampler-joues',PLAYED);const it=BYID[id];document.querySelectorAll('[data-cnt]').forEach(s=>s.textContent=cntTxt(s.dataset.cnt));paintTile(it);renderCheck();}
 function togglePin(id){
   const it=BYID[id];if(!it)return;
   if(PINS.has(id)){PINS.delete(id);toast(`Retiré de « Sous la main » : ${label(it)}`);}
@@ -660,7 +658,7 @@ $('q').addEventListener('input',renderSearch);
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const f=searchResults()[0];if(f){$('q').blur();if(f.kind==='sp')playSp(f);else playLoc(f);}}else if(e.key==='Escape')closeSearch();});
 $('testOut').addEventListener('click',()=>{if(ctx.state!=='running')ctx.resume().catch(()=>{});const o=ctx.createOscillator(),g=ctx.createGain(),n=ctx.currentTime;o.frequency.value=880;g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(.4,n+.02);g.gain.exponentialRampToValueAtTime(.001,n+.45);o.connect(g);g.connect(BUS.bruitages);o.start(n);o.stop(n+.5);});
 $('dlAll').addEventListener('click',dlAll);
-$('resetPlayed').addEventListener('click',()=>{PLAYED.clear();saveKeys('sampler-joues',PLAYED);renderView();renderCheck();renderCredits();toast('Titres joués remis à zéro.');});
+$('resetPlayed').addEventListener('click',()=>{PLAYED.clear();saveKeys('sampler-joues',PLAYED);renderView();renderCheck();toast('Titres joués remis à zéro.');});
 document.querySelector('.live').addEventListener('click',e=>{const b=e.target.closest('[data-stop]');if(!b)return;const s=b.dataset.stop;if(s==='sp')stopSp();else stopLoc(s);});
 $('stopAll').addEventListener('click',()=>{[...voices.keys()].forEach(id=>stopLoc(id,true));stopSp(true);});
 seg($('sfIn'),FADES.map(f=>[String(f),f?f+' s':'Sec']),()=>String(SET.fadeIn),v=>{SET.fadeIn=+v;saveSet();});
@@ -705,14 +703,6 @@ $('chT').addEventListener('click',()=>{const n=Date.now();if(CHR.run){CHR.acc+=n
 $('chR').addEventListener('click',()=>{CHR.acc=0;CHR.start=Date.now();chSave();chLast='';chPaint();});
 setInterval(chPaint,250);document.addEventListener('visibilitychange',chPaint);chPaint();
 
-/* ---------- crédits à citer : les musiques sous licence CC BY jouées ce soir ---------- */
-function renderCredits(){
-  const all=ITEMS.filter(i=>i.credit);if(!all.length){$('credits').innerHTML='';return;}
-  const by={};all.filter(i=>PLAYED.has(i.id)).forEach(i=>{(by[i.credit]=by[i.credit]||[]).push(label(i));});
-  const k=Object.keys(by);
-  $('credits').innerHTML='<b>Crédits à citer en fin de spectacle</b>'+(k.length?k.map(c=>`<div>Musiques jouées ce soir : ${esc(by[c].join(', '))}. ${esc(c)}.</div>`).join(''):'<div>Aucune musique Pur jouée ce soir. La liste complète est dans CREDITS.txt.</div>');
-}
-renderCredits();
 
 }
 </script>

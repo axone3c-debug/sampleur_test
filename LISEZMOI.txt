@@ -1,6 +1,8 @@
-﻿Sampler La Grappe : version 4.2 du 13 décembre 2026
+﻿Sampler La Grappe : version 4.3 du 13 décembre 2026
 
 Adresse : https://axone3c-debug.github.io/sampleur_test/ (déjà déclarée dans l'appli Spotify)
+
+Version 4.3 : la liste des crédits à citer en fin de spectacle est retirée des réglages. CREDITS.txt reste dans le dossier.
 
 Version 4.2 : les bruitages n'ont plus aucun fondu, ni à l'entrée ni à la sortie. Un appui sur un bruitage qui joue l'arrête net, un nouvel appui le relance depuis le début. Les réglages de fondus ne s'appliquent plus qu'aux musiques et aux ambiances.
 
